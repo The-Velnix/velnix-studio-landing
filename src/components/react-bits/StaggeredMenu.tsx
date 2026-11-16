@@ -181,14 +181,14 @@ export default function StaggeredMenu(props) {
               exit="closed"
               variants={{
                 open: { transition: { staggerChildren: 0.05, delayChildren: 0.05 } },
-                closed: { transition: { staggerChildren: 0.03, staggerDirection: -1 } }
+                closed: { transition: { staggerChildren: 0.03, staggerDirection: -1 } },
               }}
               className="relative flex min-h-full flex-col"
             >
               <motion.div
                 variants={{
                   open: { opacity: 1, y: 0 },
-                  closed: { opacity: 0, y: -10 }
+                  closed: { opacity: 0, y: -10 },
                 }}
                 className="mb-8 flex items-center justify-between"
               >
@@ -208,7 +208,7 @@ export default function StaggeredMenu(props) {
                       key={item.label}
                       variants={{
                         open: { opacity: 1, x: 0 },
-                        closed: { opacity: 0, x: 20 }
+                        closed: { opacity: 0, x: 20 },
                       }}
                     >
                       <Link
@@ -245,7 +245,7 @@ export default function StaggeredMenu(props) {
               <motion.div
                 variants={{
                   open: { opacity: 1, y: 0 },
-                  closed: { opacity: 0, y: 15 }
+                  closed: { opacity: 0, y: 15 },
                 }}
                 className="mt-8"
               >
@@ -266,7 +266,7 @@ export default function StaggeredMenu(props) {
                 <motion.div
                   variants={{
                     open: { opacity: 1 },
-                    closed: { opacity: 0 }
+                    closed: { opacity: 0 },
                   }}
                   className="mt-auto pt-10"
                 >
