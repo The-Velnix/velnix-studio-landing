@@ -7,19 +7,20 @@
 
 @theme inline {
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-accent: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-accent: "Instrument Serif", Georgia, serif;
   --font-mono: "Azeret Mono", ui-monospace, monospace;
 
   --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
-  --radius-xl: 14px;
-  --radius-2xl: 20px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -40,32 +41,53 @@
   --color-ring: var(--ring);
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  --color-brand-interactive: var(--brand-interactive);
+  --color-velnix-purple: var(--velnix-purple);
+  --color-velnix-teal: var(--velnix-teal);
+  --color-velnix-ocean: var(--velnix-ocean);
+  --color-velnix-mint: var(--velnix-mint);
+  --color-velnix-electric: var(--velnix-electric);
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.13 0 0);
-  --surface: oklch(0.984 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.13 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.13 0 0);
-  --primary: oklch(0.13 0 0);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.13 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.48 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.13 0 0);
-  --destructive: oklch(0.6 0.22 27);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.92 0 0);
-  --border-strong: oklch(0.86 0 0);
-  --input: oklch(0.92 0 0);
-  --ring: oklch(0.13 0 0);
-  --brand: #2ec5b6;
-  --brand-foreground: #071b19;
+  /* Official Velnix Brand Palette */
+  --velnix-purple: #1a0285;
+  --velnix-teal: #1f727e;
+  --velnix-ocean: #359cbb;
+  --velnix-mint: #46d1bf;
+  --velnix-electric: #00ffc6;
+
+  /* Dark-First Luxury Surfaces & Typography */
+  --background: #080b12;
+  --foreground: #f5f7fa;
+  --surface: #101722;
+  --surface-elevated: #151e2d;
+  --card: #0c111b;
+  --card-foreground: #f5f7fa;
+  --popover: #101722;
+  --popover-foreground: #f5f7fa;
+  --primary: #46d1bf;
+  --primary-foreground: #080b12;
+  --secondary: #101722;
+  --secondary-foreground: #f5f7fa;
+  --muted: #101722;
+  --muted-foreground: #a6b0bd;
+  --accent: #1f727e;
+  --accent-foreground: #f5f7fa;
+  --destructive: #f43f5e;
+  --destructive-foreground: #f5f7fa;
+  --border: rgba(245, 247, 250, 0.08);
+  --border-strong: rgba(245, 247, 250, 0.16);
+  --input: rgba(245, 247, 250, 0.12);
+  --ring: #00ffc6;
+  --brand: #46d1bf;
+  --brand-interactive: #00ffc6;
+  --brand-foreground: #080b12;
+
+  /* Motion & Shadow Tokens */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-studio: 0 24px 64px rgba(0, 0, 0, 0.45);
+  --shadow-glow-subtle: 0 0 36px rgba(70, 209, 191, 0.14);
 }
 
 @layer base {
@@ -73,21 +95,24 @@
     border-color: var(--color-border);
   }
   html {
+    background-color: var(--background);
+    color: var(--foreground);
+    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: geometricPrecision;
     scroll-behavior: smooth;
     overflow-x: clip;
     scrollbar-gutter: stable;
   }
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
-    font-size: 15.5px;
-    line-height: 1.66;
-    font-feature-settings: "ss01", "ss03";
+    font-size: 16px;
+    line-height: 1.65;
     letter-spacing: -0.01em;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   h1,
   h2,
@@ -96,14 +121,13 @@
   h5,
   h6 {
     font-family: var(--font-display);
-    font-feature-settings: "ss01", "ss03";
-    letter-spacing: -0.04em;
-    line-height: 0.95;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
     font-weight: 600;
   }
   p,
   li {
-    line-height: 1.72;
+    line-height: 1.7;
   }
   input,
   textarea,
@@ -121,12 +145,12 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--color-brand);
+    outline: 2px solid var(--velnix-electric);
     outline-offset: 3px;
   }
   ::selection {
-    background-color: var(--color-brand);
-    color: var(--color-brand-foreground);
+    background-color: var(--velnix-electric);
+    color: var(--background);
   }
 }
 
@@ -145,13 +169,40 @@
 
 @utility grid-bg {
   background-image:
-    linear-gradient(to right, oklch(0.92 0 0 / 0.6) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(0.92 0 0 / 0.6) 1px, transparent 1px);
-  background-size: 56px 56px;
+    linear-gradient(to right, rgba(245, 247, 250, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 247, 250, 0.038) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 @utility grid-bg-fade {
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 42%, black 35%, transparent 100%);
+}
+
+@utility velnix-surface-card {
+  background: linear-gradient(180deg, rgba(16, 23, 34, 0.92) 0%, rgba(12, 17, 27, 0.96) 100%);
+  border: 1px solid rgba(245, 247, 250, 0.08);
+  transition:
+    border-color 0.35s var(--ease-editorial),
+    background-color 0.35s var(--ease-editorial),
+    transform 0.35s var(--ease-editorial);
+}
+
+@utility velnix-glow-purple {
+  background: radial-gradient(
+    circle at center,
+    rgba(26, 2, 133, 0.55) 0%,
+    rgba(26, 2, 133, 0.14) 45%,
+    transparent 72%
+  );
+}
+
+@utility velnix-glow-teal {
+  background: radial-gradient(
+    circle at center,
+    rgba(31, 114, 126, 0.36) 0%,
+    rgba(53, 156, 187, 0.12) 48%,
+    transparent 74%
+  );
 }
 
 @utility text-balance {
@@ -161,18 +212,18 @@
 @keyframes pulse-node {
   0%,
   100% {
-    opacity: 0.3;
+    opacity: 0.35;
     transform: scale(1);
   }
   50% {
     opacity: 1;
-    transform: scale(1.4);
+    transform: scale(1.35);
   }
 }
 
 @keyframes flow-dash {
   to {
-    stroke-dashoffset: -20;
+    stroke-dashoffset: -24;
   }
 }
 
@@ -197,51 +248,12 @@
   }
 }
 
-@keyframes hero-glow {
+@keyframes float-gentle {
   0%,
   100% {
-    opacity: 0.45;
-    transform: translate3d(-50%, -50%, 0) scale(0.9);
+    transform: translateY(0px);
   }
   50% {
-    opacity: 0.75;
-    transform: translate3d(-50%, -50%, 0) scale(1.08);
-  }
-}
-
-@keyframes ticker {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes slide-out-left {
-    to {
-      transform: translateX(-100%);
-    }
-  }
-
-  @keyframes slide-in-right {
-    from {
-      transform: translateX(100%);
-    }
-  }
-
-  ::view-transition-old(root) {
-    animation: 0.6s cubic-bezier(0.76, 0, 0.24, 1) both slide-out-left;
-    mix-blend-mode: normal;
-  }
-
-  ::view-transition-new(root) {
-    animation: 0.6s cubic-bezier(0.76, 0, 0.24, 1) both slide-in-right;
-    mix-blend-mode: normal;
-  }
-
-  ::view-transition-image-pair(root) {
-    isolation: isolate;
+    transform: translateY(-8px);
   }
 }

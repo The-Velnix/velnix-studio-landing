@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "framer-motion";
-import BlurText from "@/components/react-bits/BlurText";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Check, Copy } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Eyebrow } from "@/components/section";
 import { Container, SiteFooter, SiteHeader } from "@/components/site-shell";
+import { COMPANY_INFO } from "@/lib/velnix-data";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -37,7 +38,13 @@ const serviceOptions = [
   "Not sure yet",
 ];
 
-const budgetOptions = ["Still defining it", "Under ₹1 Lakh", "₹1 Lakh - ₹5 Lakhs", "₹5 Lakhs - ₹15 Lakhs", "₹15 Lakhs+"];
+const budgetOptions = [
+  "Still defining it",
+  "Under ₹1 Lakh",
+  "₹1 Lakh - ₹5 Lakhs",
+  "₹5 Lakhs - ₹15 Lakhs",
+  "₹15 Lakhs+",
+];
 
 const timelineOptions = [
   "As soon as possible",
@@ -53,8 +60,10 @@ const stepMeta = [
 ] as const;
 
 function ContactPage() {
+  const reduce = useReducedMotion();
   const [step, setStep] = useState(0);
   const [status, setStatus] = useState<"idle" | "sent">("idle");
+  const [copied, setCopied] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [draft, setDraft] = useState<Draft>({
     name: "",
@@ -119,6 +128,20 @@ function ContactPage() {
     setStep((current) => Math.max(current - 1, 0));
   }
 
+  function buildBriefText() {
+    return [
+      `Name: ${draft.name || "Not provided"}`,
+      `Email: ${draft.email || "Not provided"}`,
+      `Company: ${draft.company || "Not provided"}`,
+      `Project type: ${draft.service || "Not provided"}`,
+      `Investment: ${draft.budget || "Not provided"}`,
+      `Ideal start: ${draft.timeline || "Not provided"}`,
+      "",
+      "Project brief:",
+      draft.brief,
+    ].join("\n");
+  }
+
   function submit() {
     if (!draft.brief.trim()) {
       setErrors({ brief: "Please tell us a little about the project before sending." });
@@ -126,352 +149,422 @@ function ContactPage() {
     }
 
     const subject = encodeURIComponent(`Project enquiry from ${draft.name || "a new contact"}`);
-    const body = encodeURIComponent(
-      [
-        `Name: ${draft.name || "Not provided"}`,
-        `Email: ${draft.email || "Not provided"}`,
-        `Company: ${draft.company || "Not provided"}`,
-        `Project type: ${draft.service || "Not provided"}`,
-        `Investment: ${draft.budget || "Not provided"}`,
-        `Ideal start: ${draft.timeline || "Not provided"}`,
-        "",
-        "Project brief:",
-        draft.brief,
-      ].join("\n"),
-    );
+    const body = encodeURIComponent(buildBriefText());
 
     setStatus("sent");
-    window.location.href = `mailto:hello@thevelnix.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${COMPANY_INFO.email}?subject=${subject}&body=${body}`;
+  }
+
+  async function copyBrief() {
+    if (!draft.brief.trim()) {
+      setErrors({ brief: "Please add a short project brief before copying." });
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(buildBriefText());
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Clipboard might be unavailable in restricted contexts
+    }
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="min-h-screen bg-[#080B12] text-[#F5F7FA]">
       <SiteHeader />
 
-      {/* ── Hero ── */}
-      <section className="relative overflow-hidden border-b border-border pb-16 pt-28 md:pb-24 md:pt-36">
-        <div className="absolute inset-0 grid-bg opacity-55 [mask-image:linear-gradient(to_bottom,black,transparent_92%)]" />
-        <Container className="relative">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto max-w-4xl text-center"
-          >
-            <Eyebrow>Start a project</Eyebrow>
-            <h1 className="mt-5 font-display text-[clamp(2.8rem,8vw,7rem)] font-semibold leading-[.92] tracking-[-.055em]">
-              <BlurText
-                text="Tell us what you need."
-                animateBy="words"
-                direction="bottom"
-                delay={65}
-                stepDuration={0.34}
-                className="block"
-              />
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-white/[0.08] pt-32 pb-16 md:pt-40 md:pb-20">
+        <div className="pointer-events-none absolute inset-0 grid-bg opacity-55 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
+        <div className="pointer-events-none absolute -left-20 top-0 h-80 w-80 rounded-full bg-[#1A0285]/45 blur-[130px]" />
+
+        <Container className="relative z-10">
+          <div className="max-w-3xl">
+            <Eyebrow index="Contact">Start a Project</Eyebrow>
+            <motion.h1
+              initial={reduce ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+              className="mt-5 font-display text-[clamp(2.6rem,6vw,5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-[#F5F7FA]"
+            >
+              Tell us what you{" "}
+              <span className="font-accent italic font-normal text-[#46D1BF]">want to ship.</span>
+            </motion.h1>
+            <p className="mt-5 max-w-2xl text-base leading-8 text-[#A6B0BD] sm:text-lg">
               Early idea or tangled production system, both are welcome. Share the context you have
-              and we'll reply with useful next steps within two business days.
+              and we&apos;ll reply with useful next steps within two business days.
             </p>
-          </motion.div>
+          </div>
         </Container>
       </section>
 
-      {/* ── Form ── */}
+      {/* Split Contact Studio & Brief Builder */}
       <section className="py-16 md:py-24">
         <Container>
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
-            transition={{ duration: 0.7, delay: 0.06 }}
-            className="mx-auto max-w-3xl"
-          >
-            {/* Step indicator */}
-            <div className="mb-12 flex items-start justify-center">
-              {stepMeta.map((s, i) => {
-                const isActive = i === step;
-                const isDone = i < step;
-                return (
-                  <div key={s.title} className="flex flex-1 items-start">
-                    <button
-                      type="button"
-                      onClick={() => { setErrors({}); setStep(i); }}
-                      className="group flex flex-col items-center gap-2.5 cursor-pointer"
+          <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
+            {/* Left Direct Details */}
+            <aside className="space-y-8 rounded-3xl border border-white/[0.08] bg-[#101722]/60 p-7 sm:p-9">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#46D1BF]">
+                  Direct Email
+                </p>
+                <a
+                  href={`mailto:${COMPANY_INFO.email}`}
+                  className="mt-2 inline-flex items-center gap-2 font-display text-2xl font-semibold text-[#F5F7FA] transition-colors hover:text-[#00FFC6]"
+                >
+                  {COMPANY_INFO.email}
+                  <ArrowUpRight className="h-5 w-5 text-[#46D1BF]" />
+                </a>
+              </div>
+
+              <div className="border-t border-white/[0.08] pt-6">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#46D1BF]">
+                  Studio Address
+                </p>
+                <address className="mt-3 not-italic text-sm leading-7 text-[#A6B0BD]">
+                  {COMPANY_INFO.address.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </address>
+              </div>
+
+              <div className="border-t border-white/[0.08] pt-6">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#46D1BF]">
+                  Office Hours
+                </p>
+                <p className="mt-2 text-sm font-medium text-[#F5F7FA]">
+                  {COMPANY_INFO.officeHours}
+                </p>
+              </div>
+
+              <div className="border-t border-white/[0.08] pt-6">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#46D1BF]">
+                  What Happens Next
+                </p>
+                <ul className="mt-3 space-y-2.5 text-xs leading-6 text-[#A6B0BD]">
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-[#00FFC6]" />
+                    <span>A founder reviews your brief directly—no sales gatekeepers.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-[#00FFC6]" />
+                    <span>Mutual NDA available before sharing sensitive details.</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-[#00FFC6]" />
+                    <span>Response with practical next steps within two business days.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="border-t border-white/[0.08] pt-6">
+                <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A6B0BD]/70">
+                  Social Channels
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {COMPANY_INFO.socials.map((s) => (
+                    <a
+                      key={s.label}
+                      href={s.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-full border border-white/10 bg-[#080B12] px-3.5 py-1.5 text-xs text-[#A6B0BD] transition-colors hover:border-[#46D1BF] hover:text-[#00FFC6]"
                     >
-                      <span
-                        className={`relative flex h-9 w-9 items-center justify-center rounded-full border-2 font-mono text-xs font-semibold transition-all duration-300 ${
-                          isActive
-                            ? "border-foreground bg-foreground text-background scale-110"
-                            : isDone
-                              ? "border-brand bg-brand text-brand-foreground"
-                              : "border-border bg-background text-muted-foreground group-hover:border-border-strong"
-                        }`}
+                      {s.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </aside>
+
+            {/* Right Multi-step Project Brief Builder */}
+            <div className="rounded-3xl border border-white/[0.08] bg-[#0C111B]/95 p-7 shadow-[0_24px_64px_rgba(0,0,0,0.4)] sm:p-10">
+              {/* Step Indicator */}
+              <div className="mb-10 flex items-start justify-between">
+                {stepMeta.map((s, i) => {
+                  const isActive = i === step;
+                  const isDone = i < step;
+                  return (
+                    <div key={s.title} className="flex flex-1 items-start">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setErrors({});
+                          setStep(i);
+                        }}
+                        className="group flex flex-col items-center gap-2 cursor-pointer"
                       >
-                        {isDone ? (
-                          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                        ) : (
-                          <span>{String(i + 1).padStart(2, "0")}</span>
+                        <span
+                          className={`flex h-9 w-9 items-center justify-center rounded-full border font-mono text-xs font-semibold transition-all duration-300 ${
+                            isActive
+                              ? "scale-105 border-[#00FFC6] bg-[#00FFC6] text-[#080B12]"
+                              : isDone
+                                ? "border-[#46D1BF] bg-[#46D1BF]/20 text-[#00FFC6]"
+                                : "border-white/15 bg-[#101722] text-[#A6B0BD] group-hover:border-white/30"
+                          }`}
+                        >
+                          {isDone ? (
+                            <Check className="h-4 w-4" />
+                          ) : (
+                            <span>{String(i + 1).padStart(2, "0")}</span>
+                          )}
+                        </span>
+                        <span
+                          className={`text-xs font-medium transition-colors ${
+                            isActive ? "text-[#F5F7FA]" : "text-[#A6B0BD]"
+                          }`}
+                        >
+                          {s.title}
+                        </span>
+                      </button>
+
+                      {i < stepMeta.length - 1 && (
+                        <div className="relative mx-2 mt-[18px] h-[2px] flex-1 overflow-hidden rounded-full bg-white/10">
+                          <motion.div
+                            className="absolute inset-y-0 left-0 bg-[#00FFC6]"
+                            initial={false}
+                            animate={{ width: isDone ? "100%" : "0%" }}
+                            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                          />
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mb-8">
+                <h2 className="font-display text-2xl font-semibold tracking-tight text-[#F5F7FA] md:text-3xl">
+                  {stepMeta[step].title}
+                </h2>
+                <p className="mt-1.5 text-sm text-[#A6B0BD]">{stepMeta[step].description}</p>
+              </div>
+
+              <AnimatePresence mode="wait">
+                {step === 0 ? (
+                  <motion.div
+                    key="step-1"
+                    initial={reduce ? false : { opacity: 0, x: 14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={reduce ? undefined : { opacity: 0, x: -14 }}
+                    transition={{ duration: 0.3 }}
+                    className="grid gap-6"
+                  >
+                    <div className="grid gap-6 md:grid-cols-2">
+                      <Field label="Your name *" error={errors.name}>
+                        <TextInput
+                          value={draft.name}
+                          onChange={(value) => update("name", value)}
+                          placeholder="Mihir Rabari"
+                          autoComplete="name"
+                          hasError={!!errors.name}
+                        />
+                      </Field>
+                      <Field label="Work email *" error={errors.email}>
+                        <TextInput
+                          value={draft.email}
+                          onChange={(value) => update("email", value)}
+                          placeholder="you@company.com"
+                          autoComplete="email"
+                          type="email"
+                          hasError={!!errors.email}
+                        />
+                      </Field>
+                    </div>
+                    <Field label="Company" error={errors.company}>
+                      <TextInput
+                        value={draft.company}
+                        onChange={(value) => update("company", value)}
+                        placeholder="Company or product name"
+                        autoComplete="organization"
+                        hasError={!!errors.company}
+                      />
+                    </Field>
+                  </motion.div>
+                ) : step === 1 ? (
+                  <motion.div
+                    key="step-2"
+                    initial={reduce ? false : { opacity: 0, x: 14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={reduce ? undefined : { opacity: 0, x: -14 }}
+                    transition={{ duration: 0.3 }}
+                    className="grid gap-8"
+                  >
+                    <div>
+                      <span className="mb-3 flex items-center justify-between text-xs font-medium text-[#F5F7FA]">
+                        <span>What do you need? *</span>
+                        {errors.service && (
+                          <span className="text-xs font-medium text-rose-400">
+                            {errors.service}
+                          </span>
                         )}
                       </span>
-                      <span
-                        className={`text-xs font-medium transition-colors duration-200 ${
-                          isActive ? "text-foreground" : "text-muted-foreground"
-                        }`}
-                      >
-                        {s.title}
-                      </span>
-                    </button>
+                      <OptionSelector
+                        value={draft.service}
+                        options={serviceOptions}
+                        onChange={(value) => update("service", value)}
+                        hasError={!!errors.service}
+                        columns="grid-cols-1 sm:grid-cols-2"
+                      />
+                    </div>
 
-                    {/* Connector line */}
-                    {i < stepMeta.length - 1 && (
-                      <div className="relative mt-[18px] mx-2 h-[2px] flex-1 overflow-hidden rounded-full bg-border">
-                        <motion.div
-                          className="absolute inset-y-0 left-0 bg-brand"
-                          initial={false}
-                          animate={{ width: isDone ? "100%" : "0%" }}
-                          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                        />
+                    <div>
+                      <span className="mb-3 flex items-center justify-between text-xs font-medium text-[#F5F7FA]">
+                        <span>Indicative investment *</span>
+                        {errors.budget && (
+                          <span className="text-xs font-medium text-rose-400">{errors.budget}</span>
+                        )}
+                      </span>
+                      <OptionSelector
+                        value={draft.budget}
+                        options={budgetOptions}
+                        onChange={(value) => update("budget", value)}
+                        hasError={!!errors.budget}
+                        columns="grid-cols-1 sm:grid-cols-2 md:grid-cols-3"
+                      />
+                    </div>
+
+                    <div>
+                      <span className="mb-3 flex items-center justify-between text-xs font-medium text-[#F5F7FA]">
+                        <span>Ideal start *</span>
+                        {errors.timeline && (
+                          <span className="text-xs font-medium text-rose-400">
+                            {errors.timeline}
+                          </span>
+                        )}
+                      </span>
+                      <OptionSelector
+                        value={draft.timeline}
+                        options={timelineOptions}
+                        onChange={(value) => update("timeline", value)}
+                        hasError={!!errors.timeline}
+                        columns="grid-cols-1 sm:grid-cols-2"
+                      />
+                    </div>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="step-3"
+                    initial={reduce ? false : { opacity: 0, x: 14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={reduce ? undefined : { opacity: 0, x: -14 }}
+                    transition={{ duration: 0.3 }}
+                    className="grid gap-6"
+                  >
+                    {(draft.service || draft.budget || draft.timeline) && (
+                      <div className="flex flex-wrap items-center gap-2">
+                        {[draft.service, draft.budget, draft.timeline]
+                          .filter(Boolean)
+                          .map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-full border border-[#46D1BF]/30 bg-[#101722] px-3 py-1 font-mono text-[10px] text-[#46D1BF]"
+                            >
+                              {tag}
+                            </span>
+                          ))}
                       </div>
                     )}
-                  </div>
-                );
-              })}
-            </div>
 
-            {/* Step heading */}
-            <div className="mb-8">
-              <h2 className="font-display text-2xl font-semibold tracking-[-.03em] md:text-3xl">
-                {stepMeta[step].title}
-              </h2>
-              <p className="mt-2 text-sm text-muted-foreground">
-                {stepMeta[step].description}
-              </p>
-            </div>
-
-            {/* Step content */}
-            <AnimatePresence mode="wait">
-              {step === 0 ? (
-                <motion.div
-                  key="step-1"
-                  initial={{ opacity: 0, x: 18 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -18 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="grid gap-6"
-                >
-                  <div className="grid gap-6 md:grid-cols-2">
-                    <Field label="Your name *" error={errors.name}>
-                      <TextInput
-                        value={draft.name}
-                        onChange={(value) => update("name", value)}
-                        placeholder="Mihir Rabari"
-                        autoComplete="name"
-                        hasError={!!errors.name}
+                    <Field label="Tell us about the project *" error={errors.brief}>
+                      <TextArea
+                        value={draft.brief}
+                        onChange={(value) => update("brief", value)}
+                        placeholder="What are you building, who is it for, what exists today, and what needs to happen next?"
+                        hasError={!!errors.brief}
                       />
                     </Field>
-                    <Field label="Work email *" error={errors.email}>
-                      <TextInput
-                        value={draft.email}
-                        onChange={(value) => update("email", value)}
-                        placeholder="you@company.com"
-                        autoComplete="email"
-                        type="email"
-                        hasError={!!errors.email}
-                      />
-                    </Field>
-                  </div>
-                  <Field label="Company" error={errors.company}>
-                    <TextInput
-                      value={draft.company}
-                      onChange={(value) => update("company", value)}
-                      placeholder="Company or product name"
-                      autoComplete="organization"
-                      hasError={!!errors.company}
-                    />
-                  </Field>
-                </motion.div>
-              ) : step === 1 ? (
-                <motion.div
-                  key="step-2"
-                  initial={{ opacity: 0, x: 18 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -18 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="grid gap-8"
-                >
-                  <div>
-                    <span className="mb-3 block text-xs font-medium text-foreground flex items-center justify-between">
-                      <span>What do you need? *</span>
-                      {errors.service && (
-                        <span className="text-xs text-destructive font-medium">{errors.service}</span>
-                      )}
-                    </span>
-                    <OptionSelector
-                      value={draft.service}
-                      options={serviceOptions}
-                      onChange={(value) => update("service", value)}
-                      hasError={!!errors.service}
-                      columns="grid-cols-1 sm:grid-cols-2 md:grid-cols-3"
-                    />
-                  </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
-                  <div>
-                    <span className="mb-3 block text-xs font-medium text-foreground flex items-center justify-between">
-                      <span>Indicative investment *</span>
-                      {errors.budget && (
-                        <span className="text-xs text-destructive font-medium">{errors.budget}</span>
-                      )}
-                    </span>
-                    <OptionSelector
-                      value={draft.budget}
-                      options={budgetOptions}
-                      onChange={(value) => update("budget", value)}
-                      hasError={!!errors.budget}
-                      columns="grid-cols-1 sm:grid-cols-2 md:grid-cols-3"
-                    />
-                  </div>
+              {/* Footer Actions */}
+              <div className="mt-8 flex flex-col gap-4 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center sm:justify-between">
+                <p className="max-w-sm text-[11px] leading-5 text-[#A6B0BD]">
+                  Your details stay in your browser until you submit. Submitting prepares the brief
+                  in your email app.
+                </p>
 
-                  <div>
-                    <span className="mb-3 block text-xs font-medium text-foreground flex items-center justify-between">
-                      <span>Ideal start *</span>
-                      {errors.timeline && (
-                        <span className="text-xs text-destructive font-medium">{errors.timeline}</span>
-                      )}
-                    </span>
-                    <OptionSelector
-                      value={draft.timeline}
-                      options={timelineOptions}
-                      onChange={(value) => update("timeline", value)}
-                      hasError={!!errors.timeline}
-                      columns="grid-cols-1 sm:grid-cols-2"
-                    />
-                  </div>
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="step-3"
-                  initial={{ opacity: 0, x: 18 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -18 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="grid gap-6"
-                >
-                  {/* Summary of previous selections */}
-                  {(draft.service || draft.budget || draft.timeline) && (
-                    <div className="flex flex-wrap items-center gap-2">
-                      {[draft.service, draft.budget, draft.timeline]
-                        .filter(Boolean)
-                        .map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted-foreground"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                    </div>
+                <div className="flex flex-wrap gap-3">
+                  {step > 0 && (
+                    <button
+                      type="button"
+                      onClick={back}
+                      className="inline-flex h-11 items-center rounded-full border border-white/15 bg-[#101722] px-5 text-sm font-semibold text-[#F5F7FA] transition-colors hover:border-[#46D1BF] cursor-pointer"
+                    >
+                      Back
+                    </button>
                   )}
 
-                  <Field label="Tell us about the project *" error={errors.brief}>
-                    <TextArea
-                      value={draft.brief}
-                      onChange={(value) => update("brief", value)}
-                      placeholder="What are you building, who is it for, what exists today, and what needs to happen next?"
-                      hasError={!!errors.brief}
-                    />
-                  </Field>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* Footer */}
-            <div className="mt-8 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-md text-[11px] leading-5 text-muted-foreground">
-                Your details stay in your browser until you submit. Submitting prepares the
-                brief in your email app so you remain in control of sending it.
-              </p>
-              <div className="flex gap-3">
-                {step > 0 && (
-                  <button
-                    type="button"
-                    onClick={back}
-                    className="inline-flex h-11 items-center rounded-full border border-border-strong bg-background px-5 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:border-foreground cursor-pointer"
-                  >
-                    Back
-                  </button>
-                )}
-                {step < stepMeta.length - 1 ? (
-                  <button
-                    type="button"
-                    onClick={next}
-                    className="group inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-background transition-all hover:-translate-y-0.5 hover:bg-brand hover:text-brand-foreground cursor-pointer"
-                  >
-                    Continue
-                    <svg className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={submit}
-                    className="group inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-background transition-all hover:-translate-y-0.5 hover:bg-brand hover:text-brand-foreground cursor-pointer"
-                  >
-                    Send brief
-                    <svg className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
-                  </button>
-                )}
+                  {step < stepMeta.length - 1 ? (
+                    <button
+                      type="button"
+                      onClick={next}
+                      className="group inline-flex h-11 items-center gap-2 rounded-full bg-[#00FFC6] px-6 text-sm font-semibold text-[#080B12] transition-all hover:-translate-y-0.5 hover:bg-[#46D1BF] cursor-pointer"
+                    >
+                      <span>Continue</span>
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    </button>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={copyBrief}
+                        className="inline-flex h-11 items-center gap-2 rounded-full border border-white/15 bg-[#101722] px-5 text-xs font-semibold text-[#F5F7FA] transition-colors hover:border-[#46D1BF] cursor-pointer"
+                      >
+                        <Copy className="h-3.5 w-3.5 text-[#46D1BF]" />
+                        <span>{copied ? "Copied!" : "Copy brief"}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={submit}
+                        className="group inline-flex h-11 items-center gap-2 rounded-full bg-[#00FFC6] px-6 text-sm font-semibold text-[#080B12] transition-all hover:-translate-y-0.5 hover:bg-[#46D1BF] cursor-pointer"
+                      >
+                        <span>Send brief</span>
+                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </button>
+                    </>
+                  )}
+                </div>
               </div>
-            </div>
 
-            <AnimatePresence>
-              {status === "sent" ? (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  role="status"
-                  className="mt-4 flex items-center gap-2 text-sm text-brand"
-                >
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                  Your email app should now be open with the full brief ready to send.
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
-          </motion.div>
+              <AnimatePresence>
+                {status === "sent" && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    role="status"
+                    className="mt-4 flex items-center gap-2 rounded-xl border border-[#00FFC6]/30 bg-[#00FFC6]/10 px-4 py-3 text-sm text-[#00FFC6]"
+                  >
+                    <Check className="h-4 w-4 shrink-0" />
+                    <span>
+                      Your email app should now be open with the full brief ready to send to{" "}
+                      {COMPANY_INFO.email}.
+                    </span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
         </Container>
       </section>
 
-      <SiteFooter hideCta />
+      <SiteFooter />
     </main>
   );
 }
 
-/* ── Helper components ── */
+/* ── Form Helper Components ── */
 
-function Field({
-  label,
-  children,
-  error,
-  className = "",
-}: {
-  label: string;
-  children: ReactNode;
-  error?: string;
-  className?: string;
-}) {
+function Field({ label, children, error }: { label: string; children: ReactNode; error?: string }) {
   return (
-    <label className={`block ${className}`}>
-      <span className="text-xs font-medium tracking-[.02em] text-foreground">{label}</span>
+    <label className="block">
+      <span className="text-xs font-medium tracking-[0.02em] text-[#F5F7FA]">{label}</span>
       <div className="mt-2">{children}</div>
-      {error && (
-        <motion.p
-          initial={{ opacity: 0, y: -4 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mt-1.5 text-xs text-destructive font-medium"
-        >
-          {error}
-        </motion.p>
-      )}
+      {error && <p className="mt-1.5 text-xs font-medium text-rose-400">{error}</p>}
     </label>
   );
 }
@@ -498,10 +591,10 @@ function TextInput({
       onChange={(event) => onChange(event.target.value)}
       placeholder={placeholder}
       autoComplete={autoComplete}
-      className={`h-12 w-full rounded-xl border bg-background px-4 text-sm outline-none transition-colors duration-200 placeholder:text-muted-foreground/50 ${
+      className={`h-12 w-full rounded-xl border bg-[#080B12] px-4 text-sm text-[#F5F7FA] outline-none transition-colors placeholder:text-[#A6B0BD]/45 ${
         hasError
-          ? "border-destructive focus:border-destructive focus:ring-1 focus:ring-destructive/30"
-          : "border-border hover:border-border-strong focus:border-brand focus:ring-1 focus:ring-brand/30"
+          ? "border-rose-500 focus:border-rose-400"
+          : "border-white/10 hover:border-white/25 focus:border-[#00FFC6]"
       }`}
     />
   );
@@ -524,10 +617,10 @@ function TextArea({
       onChange={(event) => onChange(event.target.value)}
       rows={6}
       placeholder={placeholder}
-      className={`min-h-[200px] w-full resize-y rounded-xl border bg-background px-4 py-3 text-sm leading-7 outline-none transition-colors duration-200 placeholder:text-muted-foreground/50 ${
+      className={`min-h-[190px] w-full resize-y rounded-xl border bg-[#080B12] px-4 py-3 text-sm leading-7 text-[#F5F7FA] outline-none transition-colors placeholder:text-[#A6B0BD]/45 ${
         hasError
-          ? "border-destructive focus:border-destructive focus:ring-1 focus:ring-destructive/30"
-          : "border-border hover:border-border-strong focus:border-brand focus:ring-1 focus:ring-brand/30"
+          ? "border-rose-500 focus:border-rose-400"
+          : "border-white/10 hover:border-white/25 focus:border-[#00FFC6]"
       }`}
     />
   );
@@ -538,7 +631,7 @@ function OptionSelector({
   options,
   onChange,
   hasError = false,
-  columns = "grid-cols-1 sm:grid-cols-2 md:grid-cols-3",
+  columns = "grid-cols-1 sm:grid-cols-2",
 }: {
   value: string;
   options: string[];
@@ -555,40 +648,26 @@ function OptionSelector({
             key={option}
             type="button"
             onClick={() => onChange(option)}
-            className={`relative flex items-center justify-between rounded-xl border px-4 py-3.5 text-left transition-all duration-200 cursor-pointer ${
+            className={`flex items-center justify-between rounded-xl border px-4 py-3.5 text-left transition-all duration-200 cursor-pointer ${
               isSelected
-                ? "border-brand bg-brand/[0.04] text-foreground"
+                ? "border-[#00FFC6] bg-[#00FFC6]/10 text-[#F5F7FA]"
                 : hasError
-                  ? "border-destructive/60 bg-background hover:border-destructive"
-                  : "border-border bg-background hover:border-border-strong"
+                  ? "border-rose-500/60 bg-[#080B12] text-[#A6B0BD] hover:border-rose-400"
+                  : "border-white/10 bg-[#080B12] text-[#A6B0BD] hover:border-white/25 hover:text-[#F5F7FA]"
             }`}
           >
-            <span className="text-sm font-medium leading-snug">
-              {option}
-            </span>
-            <div
-              className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-all ${
+            <span className="text-xs font-medium leading-snug sm:text-sm">{option}</span>
+            <span
+              className={`ml-2 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                 isSelected
-                  ? "border-brand bg-brand"
+                  ? "border-[#00FFC6] bg-[#00FFC6] text-[#080B12]"
                   : hasError
-                    ? "border-destructive"
-                    : "border-border"
+                    ? "border-rose-400"
+                    : "border-white/20"
               }`}
             >
-              {isSelected && (
-                <motion.svg
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  className="h-2.5 w-2.5 text-brand-foreground"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={3.5}
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                </motion.svg>
-              )}
-            </div>
+              {isSelected && <Check className="h-3 w-3" />}
+            </span>
           </button>
         );
       })}
