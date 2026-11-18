@@ -1,5 +1,4 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { FinalCtaSection } from "@/components/final-cta";
 import { ProjectMockup } from "@/components/project-mockups";
@@ -15,10 +14,10 @@ export const Route = createFileRoute("/work/$id")({
   },
   head: ({ loaderData }) => ({
     meta: [
-      { title: `${loaderData?.project.name ?? "Project Details"} | The Velnix` },
+      { title: `${loaderData?.project.name ?? "Case study"} | Velnix` },
       {
         name: "description",
-        content: loaderData?.project.description ?? "Case study details from The Velnix.",
+        content: loaderData?.project.description ?? "Case study details from Velnix.",
       },
     ],
   }),
@@ -27,60 +26,46 @@ export const Route = createFileRoute("/work/$id")({
 
 function ProjectDetailPage() {
   const { project, id } = Route.useLoaderData();
-  const reduce = useReducedMotion();
 
   const currentIndex = CASE_STUDIES.findIndex((c) => c.id === id);
   const prevIndex = (currentIndex - 1 + CASE_STUDIES.length) % CASE_STUDIES.length;
   const nextIndex = (currentIndex + 1) % CASE_STUDIES.length;
   const adjacentProjects = [
-    { label: "Previous Case Study", data: CASE_STUDIES[prevIndex] },
-    { label: "Next Case Study", data: CASE_STUDIES[nextIndex] },
+    { label: "Previous case study", data: CASE_STUDIES[prevIndex] },
+    { label: "Next case study", data: CASE_STUDIES[nextIndex] },
   ];
 
   return (
-    <main className="min-h-screen bg-[#080B12] text-[#F5F7FA]">
+    <main className="min-h-screen bg-[#F3F0E8] text-[#242522]">
       <SiteHeader />
 
       {/* Case Hero */}
-      <section className="relative overflow-hidden border-b border-white/[0.08] pt-32 pb-16 md:pt-40 md:pb-24">
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-55 [mask-image:linear-gradient(to_bottom,black,transparent_95%)]" />
-        <div
-          className="pointer-events-none absolute left-1/2 top-0 h-[440px] w-[720px] -translate-x-1/2 opacity-20 blur-[130px]"
-          style={{ backgroundColor: project.accent }}
-        />
-
-        <Container className="relative z-10">
+      <section className="border-b border-[#242522]/[0.08] bg-[#F3F0E8] pt-32 pb-16 md:pt-36 md:pb-24">
+        <Container>
           <Link
             to="/work"
-            className="mb-8 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A6B0BD] transition-colors hover:text-[#00FFC6]"
+            className="mb-8 inline-flex items-center gap-2 font-mono text-[12px] text-[#52544E] transition-colors duration-150 hover:text-[#C66B45]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeft strokeWidth={1.5} className="h-3.5 w-3.5" />
             <span>Back to all work</span>
           </Link>
 
           <div className="grid gap-10 lg:grid-cols-[1.35fr_0.85fr] lg:items-end">
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <Eyebrow>{project.category}</Eyebrow>
-              <h1 className="mt-4 font-display text-[clamp(2.8rem,6.5vw,5.5rem)] font-semibold leading-[0.94] tracking-[-0.05em] text-[#F5F7FA]">
+            <div>
+              <Eyebrow index={`0${currentIndex + 1}`}>{project.category}</Eyebrow>
+              <h1 className="mt-4 font-display text-[clamp(2.5rem,6vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.03em] text-[#242522]">
                 {project.name}
               </h1>
-              <p className="mt-5 max-w-2xl text-lg font-medium leading-8 text-[#46D1BF] sm:text-xl">
+              <p className="mt-4 max-w-2xl text-lg leading-7 text-[#172B25] sm:text-xl">
                 {project.tagline}
               </p>
-            </motion.div>
+            </div>
 
-            {/* Verified Architecture Specification Box */}
-            <div className="grid grid-cols-1 gap-4 rounded-2xl border border-white/10 bg-[#101722]/80 p-6 backdrop-blur-md sm:grid-cols-3">
+            <div className="grid grid-cols-1 divide-y divide-[#242522]/[0.08] overflow-hidden rounded-[12px] border border-[#242522]/[0.08] bg-[#FAF8F3] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               {project.specs.map((spec) => (
-                <div key={spec.label}>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#A6B0BD]/70">
-                    {spec.label}
-                  </p>
-                  <p className="mt-1.5 font-display text-sm font-semibold text-[#F5F7FA]">
+                <div key={spec.label} className="p-5">
+                  <p className="font-mono text-[12px] text-[#74766E]">{spec.label}</p>
+                  <p className="mt-1.5 font-display text-sm font-medium text-[#242522]">
                     {spec.value}
                   </p>
                 </div>
@@ -90,54 +75,40 @@ function ProjectDetailPage() {
         </Container>
       </section>
 
-      {/* Interactive Mockup & Overview */}
-      <section className="border-b border-white/[0.08] bg-[#101722]/35 py-16 md:py-24">
+      {/* Specimen & Technical Overview */}
+      <section className="border-b border-[#242522]/[0.08] bg-[#EAE5D9] py-16 md:py-24">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
+          <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+            <div>
               <ProjectMockup project={project} />
-            </motion.div>
+            </div>
 
-            <div className="space-y-8">
+            <div className="space-y-8 rounded-[14px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-6 sm:p-8">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#46D1BF]">
-                  Overview
-                </p>
-                <p className="mt-3 text-base leading-8 text-[#A6B0BD]">{project.description}</p>
+                <p className="font-mono text-[12px] text-[#C66B45]">Overview</p>
+                <p className="mt-3 text-base leading-7 text-[#52544E]">{project.description}</p>
               </div>
 
-              <div className="border-t border-white/[0.08] pt-7">
-                <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#46D1BF]">
-                  Technology Stack
-                </p>
+              <div className="border-t border-[#242522]/[0.08] pt-6">
+                <p className="mb-4 font-mono text-[12px] text-[#172B25]">Technology stack</p>
                 <div className="flex flex-wrap gap-2">
                   {project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full border border-white/10 bg-[#080B12] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-[#F5F7FA]"
-                    >
+                    <span key={t} className="velnix-keycap">
                       {t}
                     </span>
                   ))}
                 </div>
               </div>
 
-              <div className="border-t border-white/[0.08] pt-7">
-                <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#46D1BF]">
-                  What Was Delivered
-                </p>
+              <div className="border-t border-[#242522]/[0.08] pt-6">
+                <p className="mb-4 font-mono text-[12px] text-[#172B25]">Delivered scope</p>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {project.shipped.map((item) => (
                     <div
                       key={item}
-                      className="flex items-start gap-2.5 text-sm leading-snug text-[#F5F7FA]/90"
+                      className="flex items-start gap-2.5 text-sm leading-snug text-[#242522]"
                     >
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#00FFC6]" />
+                      <Check strokeWidth={1.5} className="mt-0.5 h-4 w-4 shrink-0 text-[#C66B45]" />
                       <span>{item}</span>
                     </div>
                   ))}
@@ -148,30 +119,30 @@ function ProjectDetailPage() {
         </Container>
       </section>
 
-      {/* Challenge & Solution */}
-      <section className="border-b border-white/[0.08] py-16 md:py-24">
+      {/* Challenge & Architectural Solution */}
+      <section className="border-b border-[#242522]/[0.08] bg-[#F3F0E8] py-16 md:py-24">
         <Container>
-          <div className="grid gap-8 md:grid-cols-2">
-            <div className="rounded-3xl border border-white/[0.08] bg-[#101722]/60 p-8 sm:p-10">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#46D1BF]">
-                01 / The Challenge
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="rounded-[14px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-7 sm:p-8">
+              <p className="font-mono text-[12px] tabular-nums text-[#C66B45]">
+                01 &middot; The challenge
               </p>
-              <h2 className="mt-3 font-display text-2xl font-semibold text-[#F5F7FA]">
-                Why existing tools fell short
+              <h2 className="mt-3 font-display text-2xl font-medium text-[#242522]">
+                Operational bottlenecks to solve
               </h2>
-              <p className="mt-4 text-sm leading-8 text-[#A6B0BD] sm:text-base">
+              <p className="mt-3 text-sm leading-7 text-[#52544E] sm:text-base">
                 {project.challenge}
               </p>
             </div>
 
-            <div className="rounded-3xl border border-white/[0.08] bg-[#101722]/60 p-8 sm:p-10">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#00FFC6]">
-                02 / Our Solution
+            <div className="rounded-[14px] border border-[#242522]/[0.1] bg-[#172B25] p-7 text-[#F3F0E8] sm:p-8">
+              <p className="font-mono text-[12px] tabular-nums text-[#C66B45]">
+                02 &middot; Architectural solution
               </p>
-              <h2 className="mt-3 font-display text-2xl font-semibold text-[#F5F7FA]">
-                How we architected it
+              <h2 className="mt-3 font-display text-2xl font-medium text-[#F3F0E8]">
+                System design &amp; execution
               </h2>
-              <p className="mt-4 text-sm leading-8 text-[#A6B0BD] sm:text-base">
+              <p className="mt-3 text-sm leading-7 text-[#B4B8A3] sm:text-base">
                 {project.solution}
               </p>
             </div>
@@ -180,23 +151,21 @@ function ProjectDetailPage() {
       </section>
 
       {/* Previous & Next Case Studies */}
-      <section className="bg-[#101722]/30 py-20 md:py-24">
+      <section className="bg-[#EAE5D9] py-16 md:py-24">
         <Container>
-          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-8 flex flex-col gap-4 border-b border-[#242522]/[0.08] pb-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#46D1BF]">
-                Keep Exploring
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-semibold text-[#F5F7FA] sm:text-4xl">
-                More Selected Work
+              <p className="font-mono text-[12px] text-[#C66B45]">Archive navigation</p>
+              <h2 className="mt-2 font-display text-3xl font-medium text-[#242522]">
+                More selected work
               </h2>
             </div>
             <Link
               to="/work"
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-[#080B12] px-5 text-xs font-semibold text-[#F5F7FA] transition-colors hover:border-[#00FFC6] hover:text-[#00FFC6]"
+              className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-[#242522]/[0.14] bg-[#FAF8F3] px-4 text-xs font-medium text-[#242522] transition-colors duration-150 hover:bg-[#172B25] hover:text-[#F3F0E8]"
             >
               <span>All case studies</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <ArrowUpRight strokeWidth={1.5} className="h-3.5 w-3.5" />
             </Link>
           </div>
 
@@ -206,23 +175,28 @@ function ProjectDetailPage() {
                 key={data.id}
                 to="/work/$id"
                 params={{ id: data.id }}
-                className="group flex flex-col justify-between rounded-3xl border border-white/[0.08] bg-[#0C111B]/95 p-7 transition-all duration-300 hover:border-[#46D1BF]/50"
+                className="group flex flex-col justify-between rounded-[14px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-6 transition-colors duration-150 hover:border-[#C66B45]"
               >
                 <div>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#46D1BF]">
-                    {label} &bull; {data.category}
+                  <span className="font-mono text-[12px] text-[#74766E]">
+                    {label} &middot; {data.category}
                   </span>
                   <div className="mt-3 flex items-center justify-between gap-4">
-                    <h3 className="font-display text-2xl font-semibold text-[#F5F7FA] transition-colors group-hover:text-[#00FFC6]">
+                    <h3 className="font-display text-2xl font-medium text-[#242522] transition-colors duration-150 group-hover:text-[#C66B45]">
                       {data.name}
                     </h3>
-                    <ArrowUpRight className="h-5 w-5 text-[#A6B0BD] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#00FFC6]" />
+                    <ArrowUpRight
+                      strokeWidth={1.5}
+                      className="h-5 w-5 text-[#74766E] group-hover:text-[#C66B45]"
+                    />
                   </div>
-                  <p className="mt-2 text-sm leading-6 text-[#A6B0BD]">{data.tagline}</p>
+                  <p className="mt-2 text-sm leading-6 text-[#52544E]">{data.tagline}</p>
                 </div>
-                <div className="mt-6 flex items-center justify-between border-t border-white/[0.07] pt-4 font-mono text-[10px] uppercase tracking-wider text-[#A6B0BD]/70">
+                <div className="mt-6 flex items-center justify-between border-t border-[#242522]/[0.08] pt-4 font-mono text-[12px] text-[#74766E]">
                   <span>Case {data.mark}</span>
-                  <span className="text-[#00FFC6]">Read case study &rarr;</span>
+                  <span className="text-[#172B25] group-hover:text-[#C66B45]">
+                    Read case study &rarr;
+                  </span>
                 </div>
               </Link>
             ))}

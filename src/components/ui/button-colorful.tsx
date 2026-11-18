@@ -45,14 +45,14 @@ export function ButtonColorful({
     <Button
       asChild={Boolean(href)}
       className={cn(
-        "group relative h-12 overflow-hidden rounded-full px-6 text-sm font-semibold tracking-[-0.01em] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer",
+        "group relative h-11 overflow-hidden rounded-[8px] px-5 text-sm font-medium transition-colors duration-150 cursor-pointer",
         isPrimary &&
-          "border border-[#00FFC6]/40 bg-[#00FFC6] text-[#080B12] hover:bg-[#46D1BF] hover:border-[#46D1BF] shadow-[0_10px_30px_rgba(0,255,198,0.16)] hover:shadow-[0_14px_34px_rgba(70,209,191,0.24)]",
+          "border border-[#C66B45] bg-[#C66B45] text-[#FAF8F3] hover:bg-[#B05A36] hover:border-[#B05A36]",
         isSecondary &&
-          "border border-white/15 bg-[#101722]/90 text-[#F5F7FA] backdrop-blur-md hover:border-[#46D1BF]/60 hover:bg-[#151E2D] hover:text-[#00FFC6]",
+          "border border-[#242522]/[0.12] bg-[#FAF8F3] text-[#242522] hover:border-[#242522]/25 hover:bg-[#EAE5D9]",
         !isPrimary &&
           !isSecondary &&
-          "border border-transparent bg-transparent text-[#F5F7FA] hover:text-[#00FFC6]",
+          "border border-transparent bg-transparent text-[#242522] hover:text-[#C66B45]",
         className,
       )}
       {...props}

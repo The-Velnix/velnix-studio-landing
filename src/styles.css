@@ -6,16 +6,16 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-accent: "Instrument Serif", Georgia, serif;
-  --font-mono: "Azeret Mono", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 18px;
-  --radius-2xl: 24px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -39,55 +39,60 @@
   --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-brand: var(--brand);
-  --color-brand-foreground: var(--brand-foreground);
-  --color-brand-interactive: var(--brand-interactive);
-  --color-velnix-purple: var(--velnix-purple);
-  --color-velnix-teal: var(--velnix-teal);
-  --color-velnix-ocean: var(--velnix-ocean);
-  --color-velnix-mint: var(--velnix-mint);
-  --color-velnix-electric: var(--velnix-electric);
+  --color-velnix-forest: var(--velnix-forest);
+  --color-velnix-forest-recessed: var(--velnix-forest-recessed);
+  --color-velnix-ivory: var(--velnix-ivory);
+  --color-velnix-ivory-paper: var(--velnix-ivory-paper);
+  --color-velnix-stone: var(--velnix-stone);
+  --color-velnix-terracotta: var(--velnix-terracotta);
+  --color-velnix-charcoal: var(--velnix-charcoal);
+  --color-velnix-charcoal-muted: var(--velnix-charcoal-muted);
+  --color-velnix-sage: var(--velnix-sage);
+  --color-velnix-sage-tint: var(--velnix-sage-tint);
 }
 
 :root {
-  /* Official Velnix Brand Palette */
-  --velnix-purple: #1a0285;
-  --velnix-teal: #1f727e;
-  --velnix-ocean: #359cbb;
-  --velnix-mint: #46d1bf;
-  --velnix-electric: #00ffc6;
+  /* Velnix World Palette */
+  --velnix-forest: #172b25;
+  --velnix-forest-recessed: #11211c;
+  --velnix-ivory: #f3f0e8;
+  --velnix-ivory-paper: #faf8f3;
+  --velnix-stone: #eae5d9;
+  --velnix-terracotta: #c66b45;
+  --velnix-terracotta-hover: #b05a36;
+  --velnix-charcoal: #242522;
+  --velnix-charcoal-muted: #52544e;
+  --velnix-sage: #b4b8a3;
+  --velnix-sage-tint: #e2e4d8;
 
-  /* Dark-First Luxury Surfaces & Typography */
-  --background: #080b12;
-  --foreground: #f5f7fa;
-  --surface: #101722;
-  --surface-elevated: #151e2d;
-  --card: #0c111b;
-  --card-foreground: #f5f7fa;
-  --popover: #101722;
-  --popover-foreground: #f5f7fa;
-  --primary: #46d1bf;
-  --primary-foreground: #080b12;
-  --secondary: #101722;
-  --secondary-foreground: #f5f7fa;
-  --muted: #101722;
-  --muted-foreground: #a6b0bd;
-  --accent: #1f727e;
-  --accent-foreground: #f5f7fa;
-  --destructive: #f43f5e;
-  --destructive-foreground: #f5f7fa;
-  --border: rgba(245, 247, 250, 0.08);
-  --border-strong: rgba(245, 247, 250, 0.16);
-  --input: rgba(245, 247, 250, 0.12);
-  --ring: #00ffc6;
-  --brand: #46d1bf;
-  --brand-interactive: #00ffc6;
-  --brand-foreground: #080b12;
+  /* Editorial Light-First Tokens */
+  --background: #f3f0e8;
+  --foreground: #242522;
+  --surface: #eae5d9;
+  --surface-elevated: #faf8f3;
+  --card: #faf8f3;
+  --card-foreground: #242522;
+  --popover: #faf8f3;
+  --popover-foreground: #242522;
+  --primary: #172b25;
+  --primary-foreground: #f3f0e8;
+  --secondary: #eae5d9;
+  --secondary-foreground: #242522;
+  --muted: #e2e4d8;
+  --muted-foreground: #74766e;
+  --accent: #c66b45;
+  --accent-foreground: #faf8f3;
+  --destructive: #b43c2c;
+  --destructive-foreground: #faf8f3;
+  --border: rgba(36, 37, 34, 0.08);
+  --border-strong: rgba(36, 37, 34, 0.14);
+  --input: rgba(36, 37, 34, 0.14);
+  --ring: #c66b45;
 
-  /* Motion & Shadow Tokens */
-  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow-studio: 0 24px 64px rgba(0, 0, 0, 0.45);
-  --shadow-glow-subtle: 0 0 36px rgba(70, 209, 191, 0.14);
+  /* Single Motion Easing Curve & Quiet Neutral Shadows */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-small: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-specimen: 0 8px 24px rgba(0, 0, 0, 0.06);
 }
 
 @layer base {
@@ -97,7 +102,7 @@
   html {
     background-color: var(--background);
     color: var(--foreground);
-    color-scheme: dark;
+    color-scheme: light;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: geometricPrecision;
@@ -111,7 +116,7 @@
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.65;
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
     overflow-x: clip;
   }
   h1,
@@ -121,13 +126,13 @@
   h5,
   h6 {
     font-family: var(--font-display);
-    letter-spacing: -0.035em;
-    line-height: 1.02;
-    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+    font-weight: 500;
   }
   p,
   li {
-    line-height: 1.7;
+    line-height: 1.68;
   }
   input,
   textarea,
@@ -145,12 +150,12 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--velnix-electric);
+    outline: 2px solid var(--velnix-terracotta);
     outline-offset: 3px;
   }
   ::selection {
-    background-color: var(--velnix-electric);
-    color: var(--background);
+    background-color: var(--velnix-terracotta);
+    color: var(--velnix-ivory);
   }
 }
 
@@ -167,93 +172,20 @@
   }
 }
 
-@utility grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(245, 247, 250, 0.038) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 247, 250, 0.038) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-@utility grid-bg-fade {
-  mask-image: radial-gradient(ellipse 85% 65% at 50% 42%, black 35%, transparent 100%);
-}
-
-@utility velnix-surface-card {
-  background: linear-gradient(180deg, rgba(16, 23, 34, 0.92) 0%, rgba(12, 17, 27, 0.96) 100%);
-  border: 1px solid rgba(245, 247, 250, 0.08);
-  transition:
-    border-color 0.35s var(--ease-editorial),
-    background-color 0.35s var(--ease-editorial),
-    transform 0.35s var(--ease-editorial);
-}
-
-@utility velnix-glow-purple {
-  background: radial-gradient(
-    circle at center,
-    rgba(26, 2, 133, 0.55) 0%,
-    rgba(26, 2, 133, 0.14) 45%,
-    transparent 72%
-  );
-}
-
-@utility velnix-glow-teal {
-  background: radial-gradient(
-    circle at center,
-    rgba(31, 114, 126, 0.36) 0%,
-    rgba(53, 156, 187, 0.12) 48%,
-    transparent 74%
-  );
+@utility velnix-keycap {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  border: 1px solid rgba(36, 37, 34, 0.08);
+  background-color: #eae5d9;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: #242522;
+  box-shadow: inset 0 -1px 0 rgba(36, 37, 34, 0.1);
 }
 
 @utility text-balance {
   text-wrap: balance;
-}
-
-@keyframes pulse-node {
-  0%,
-  100% {
-    opacity: 0.35;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.35);
-  }
-}
-
-@keyframes flow-dash {
-  to {
-    stroke-dashoffset: -24;
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes hero-orbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes hero-orbit-reverse {
-  to {
-    transform: rotate(-360deg);
-  }
-}
-
-@keyframes float-gentle {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
 }

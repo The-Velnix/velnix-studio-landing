@@ -1,81 +1,80 @@
 import { Link } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { COMPANY_INFO } from "@/lib/velnix-data";
+import { Eyebrow } from "@/components/section";
+import { Container } from "@/components/site-shell";
 
 export function FinalCtaSection({
-  eyebrow = "Start Your Project",
+  eyebrow = "Next chapter",
   title = "Have something ambitious in mind?",
-  subtitle = "Let's turn it into something real.",
-  ctaLabel = "Start a Conversation",
+  subtitle = "Let's turn your next big idea into something real",
+  ctaLabel = "Start a project",
 }: {
   eyebrow?: string;
   title?: string;
   subtitle?: string;
   ctaLabel?: string;
 }) {
-  const reduce = useReducedMotion();
-
   return (
-    <section className="relative overflow-hidden border-t border-white/[0.08] bg-[#080B12] py-24 md:py-32">
-      {/* Ambient Brand Gradients: Deep Purple (#1A0285) + Deep Teal (#1F727E) */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_50%,rgba(26,2,133,0.45),rgba(31,114,126,0.14)_50%,transparent_78%)]" />
-      <div className="pointer-events-none absolute inset-0 grid-bg opacity-45 [mask-image:radial-gradient(circle_at_center,black_30%,transparent_80%)]" />
+    <section className="border-t border-[#242522]/[0.08] bg-[#172B25] py-20 text-[#F3F0E8] md:py-24">
+      <Container>
+        <div className="grid overflow-hidden rounded-[18px] border border-[#F3F0E8]/[0.1] bg-[#11211C] lg:grid-cols-[1.2fr_0.8fr]">
+          {/* Left Statement */}
+          <div className="border-b border-[#F3F0E8]/[0.08] p-8 sm:p-12 lg:border-b-0 lg:border-r lg:p-14">
+            <Eyebrow tone="dark">{eyebrow}</Eyebrow>
 
-      {/* Subtle Orbital Ring */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.07] md:h-[580px] md:w-[580px]"
-      >
-        <div
-          className="absolute inset-8 rounded-full border border-dashed border-[#46D1BF]/25"
-          style={{ animation: reduce ? "none" : "hero-orbit 80s linear infinite" }}
-        >
-          <span className="absolute -top-1.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#00FFC6] shadow-[0_0_16px_#00FFC6]" />
+            <h2 className="mt-4 font-display text-[clamp(2rem,4.4vw,3.5rem)] font-medium leading-[1.06] tracking-[-0.03em] text-[#F3F0E8]">
+              {title}
+            </h2>
+
+            <p className="mt-3 font-accent text-2xl text-[#C66B45] sm:text-3xl">{subtitle}</p>
+
+            <p className="mt-5 max-w-xl text-sm leading-7 text-[#B4B8A3] sm:text-base">
+              Share what you have in mind—whether a zero-to-one product build, an applied AI
+              pipeline, or an existing system ready for focused engineering.
+            </p>
+          </div>
+
+          {/* Right Direct Action Panel */}
+          <div className="flex flex-col justify-between p-8 sm:p-12 lg:p-14">
+            <div className="space-y-6">
+              <div>
+                <p className="font-mono text-[12px] text-[#B4B8A3]">Direct response</p>
+                <p className="mt-1.5 text-sm font-medium text-[#F3F0E8]">
+                  Reviewed directly by our founders within two business days.
+                </p>
+              </div>
+
+              <div className="border-t border-[#F3F0E8]/[0.08] pt-5">
+                <p className="font-mono text-[12px] text-[#B4B8A3]">Studio email</p>
+                <a
+                  href={`mailto:${COMPANY_INFO.email}`}
+                  className="mt-1.5 inline-flex items-center gap-1.5 font-display text-xl font-medium text-[#F3F0E8] transition-colors duration-150 hover:text-[#C66B45]"
+                >
+                  {COMPANY_INFO.email}
+                  <ArrowUpRight strokeWidth={1.5} className="h-4 w-4 text-[#C66B45]" />
+                </a>
+              </div>
+            </div>
+
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+              <Link
+                to="/contact"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-[8px] bg-[#C66B45] px-5 text-sm font-medium text-[#FAF8F3] transition-colors duration-150 hover:bg-[#B05A36]"
+              >
+                <span>{ctaLabel}</span>
+                <ArrowUpRight strokeWidth={1.5} className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/work"
+                className="inline-flex h-12 items-center justify-center rounded-[8px] border border-[#F3F0E8]/[0.16] bg-transparent px-5 text-sm font-medium text-[#F3F0E8] transition-colors duration-150 hover:bg-[#F3F0E8]/[0.08]"
+              >
+                Explore selected work
+              </Link>
+            </div>
+          </div>
         </div>
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto max-w-3xl rounded-3xl border border-white/10 bg-[#101722]/70 p-8 text-center shadow-[0_32px_80px_rgba(0,0,0,0.5)] backdrop-blur-2xl sm:p-14"
-        >
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-[#46D1BF]/25 bg-[#080B12]/80 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-[#46D1BF]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#00FFC6]" />
-            <span>{eyebrow}</span>
-          </div>
-
-          <h2 className="mt-6 font-display text-[clamp(2.2rem,5vw,4.2rem)] font-semibold leading-[1.0] tracking-[-0.04em] text-[#F5F7FA]">
-            {title}
-          </h2>
-
-          <p className="mt-4 font-accent text-2xl italic text-[#46D1BF] sm:text-3xl">{subtitle}</p>
-
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#A6B0BD] sm:text-base">
-            Share the context you have—an early product idea, an AI workflow, or an existing system
-            that needs stronger architecture. A team member will respond directly within two
-            business days.
-          </p>
-
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link
-              to="/contact"
-              className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-[#00FFC6] px-7 text-sm font-semibold text-[#080B12] shadow-[0_12px_32px_rgba(0,255,198,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#46D1BF]"
-            >
-              <span>{ctaLabel}</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-            <a
-              href="mailto:hello@thevelnix.com"
-              className="inline-flex h-12 items-center rounded-full border border-white/15 bg-[#080B12]/70 px-6 text-sm font-medium text-[#F5F7FA] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#46D1BF]/60 hover:text-[#00FFC6]"
-            >
-              hello@thevelnix.com
-            </a>
-          </div>
-        </motion.div>
-      </div>
+      </Container>
     </section>
   );
 }

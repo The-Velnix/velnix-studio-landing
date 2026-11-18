@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Clock } from "lucide-react";
 import { useState } from "react";
 import { FinalCtaSection } from "@/components/final-cta";
@@ -10,11 +9,11 @@ import { BLOG_POSTS } from "@/lib/velnix-data";
 export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
-      { title: "Insights & Field Notes | The Velnix Blog" },
+      { title: "Insights & field notes | Velnix" },
       {
         name: "description",
         content:
-          "Practical notes on product strategy, AI systems, engineering and shipping dependable software.",
+          "Practical engineering notes on product strategy, AI systems, architecture decisions, and shipping dependable software.",
       },
     ],
   }),
@@ -22,7 +21,6 @@ export const Route = createFileRoute("/blog/")({
 });
 
 function BlogIndexPage() {
-  const reduce = useReducedMotion();
   const [activeTag, setActiveTag] = useState<string>("All");
   const tags = ["All", ...Array.from(new Set(BLOG_POSTS.map((p) => p.tag)))];
 
@@ -30,79 +28,69 @@ function BlogIndexPage() {
   const filteredPosts = activeTag === "All" ? rest : BLOG_POSTS.filter((p) => p.tag === activeTag);
 
   return (
-    <main className="min-h-screen bg-[#080B12] text-[#F5F7FA]">
+    <main className="min-h-screen bg-[#F3F0E8] text-[#242522]">
       <SiteHeader />
 
       {/* Editorial Hero */}
-      <section className="relative overflow-hidden border-b border-white/[0.08] pt-32 pb-16 md:pt-40 md:pb-24">
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-55 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
-        <div className="pointer-events-none absolute right-1/4 top-0 h-80 w-80 rounded-full bg-[#1A0285]/40 blur-[130px]" />
-
-        <Container className="relative z-10">
-          <Eyebrow index="Blog">Field Notes &amp; Perspectives</Eyebrow>
-          <div className="mt-5 grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-end">
-            <motion.h1
-              initial={reduce ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-[clamp(2.6rem,6vw,5.25rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-[#F5F7FA]"
-            >
-              Ideas worth{" "}
-              <span className="font-accent italic font-normal text-[#46D1BF]">thinking about.</span>
-            </motion.h1>
-            <p className="max-w-md text-sm leading-7 text-[#A6B0BD] sm:text-base">
-              Practical thinking on product scoping, dependable AI systems, leadership decisions,
-              and the engineering habits that ship software to production.
+      <section className="border-b border-[#242522]/[0.08] bg-[#F3F0E8] pt-32 pb-16 md:pt-36 md:pb-24">
+        <Container>
+          <Eyebrow index="Insights">Field notes &amp; perspectives</Eyebrow>
+          <div className="mt-4 grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-end">
+            <h1 className="font-display text-[clamp(2.4rem,5.5vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#242522]">
+              Engineering notes worth thinking over
+            </h1>
+            <p className="max-w-md text-sm leading-7 text-[#52544E] sm:text-base">
+              Practical perspectives on MVP scope, grounded AI systems, architecture trade-offs, and
+              habits that ship production software cleanly.
             </p>
           </div>
         </Container>
       </section>
 
-      {/* Featured Lead Article */}
-      <section className="border-b border-white/[0.08] bg-[#101722]/35 py-16 md:py-20">
+      {/* Featured Lead Issue + Articles Grid */}
+      <section className="bg-[#EAE5D9] py-16 md:py-24">
         <Container>
           {activeTag === "All" && (
             <Link
               to="/blog/$slug"
               params={{ slug: featured.slug }}
-              className="group mb-12 grid overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#101722] via-[#0C111B] to-[#080B12] transition-all duration-300 hover:border-[#00FFC6]/45 lg:grid-cols-[0.95fr_1.05fr]"
+              className="group mb-10 grid overflow-hidden rounded-[14px] border border-[#242522]/[0.08] bg-[#FAF8F3] transition-colors duration-150 hover:border-[#C66B45] lg:grid-cols-[0.8fr_1.2fr]"
             >
-              <div className="relative flex min-h-[260px] flex-col justify-between overflow-hidden border-b border-white/[0.08] bg-gradient-to-br from-[#1A0285]/55 via-[#101722] to-[#1F727E]/35 p-8 lg:border-b-0 lg:border-r lg:p-10">
-                <div className="absolute inset-0 grid-bg opacity-45" />
-                <span className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full border border-[#00FFC6]/30 bg-[#080B12]/70 px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#00FFC6]">
-                  Featured / {featured.tag}
+              <div className="flex min-h-[220px] flex-col justify-between border-b border-[#242522]/[0.08] bg-[#172B25] p-8 text-[#F3F0E8] lg:border-b-0 lg:border-r lg:p-10">
+                <span className="inline-flex w-fit rounded-[6px] border border-[#F3F0E8]/[0.16] bg-[#11211C] px-3 py-1 font-mono text-[12px] text-[#C66B45]">
+                  Featured &middot; {featured.tag}
                 </span>
-                <span className="relative z-10 mt-8 font-accent text-[7rem] font-normal italic leading-none text-white/15 transition-transform duration-500 group-hover:scale-105">
+                <span className="mt-8 font-display text-6xl font-medium tabular-nums leading-none text-[#B4B8A3]/40">
                   01
                 </span>
               </div>
 
-              <div className="flex flex-col justify-between p-8 md:p-12">
+              <div className="flex flex-col justify-between p-8 md:p-10">
                 <div>
-                  <div className="flex flex-wrap items-center gap-5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#A6B0BD]">
+                  <div className="flex flex-wrap items-center gap-5 font-mono text-[12px] tabular-nums text-[#52544E]">
                     <span>{featured.date}</span>
-                    <span className="flex items-center gap-1.5 text-[#46D1BF]">
-                      <Clock className="h-3.5 w-3.5" />
+                    <span className="flex items-center gap-1.5 text-[#C66B45]">
+                      <Clock strokeWidth={1.5} className="h-3.5 w-3.5" />
                       {featured.read}
                     </span>
                   </div>
-                  <h2 className="mt-6 font-display text-3xl font-semibold leading-tight tracking-tight text-[#F5F7FA] transition-colors group-hover:text-[#00FFC6] md:text-4xl">
+                  <h2 className="mt-5 font-display text-2xl font-medium leading-snug tracking-[-0.02em] text-[#242522] transition-colors duration-150 group-hover:text-[#172B25] md:text-3xl">
                     {featured.title}
                   </h2>
-                  <p className="mt-4 text-sm leading-7 text-[#A6B0BD] sm:text-base">
+                  <p className="mt-3 text-sm leading-7 text-[#52544E] sm:text-base">
                     {featured.excerpt}
                   </p>
                 </div>
 
-                <div className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#00FFC6]">
+                <div className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-[#172B25] group-hover:text-[#C66B45]">
                   <span>Read field note</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight strokeWidth={1.5} className="h-4 w-4 text-[#C66B45]" />
                 </div>
               </div>
             </Link>
           )}
 
-          {/* Category Filter Pills */}
+          {/* Category Filter Buttons */}
           <div className="mb-8 flex flex-wrap gap-2">
             {tags.map((tag) => {
               const active = activeTag === tag;
@@ -111,10 +99,10 @@ function BlogIndexPage() {
                   key={tag}
                   type="button"
                   onClick={() => setActiveTag(tag)}
-                  className={`rounded-full px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] transition-all cursor-pointer ${
+                  className={`cursor-pointer rounded-[8px] border px-4 py-2 font-mono text-[12px] transition-colors duration-150 ${
                     active
-                      ? "bg-[#00FFC6] font-semibold text-[#080B12]"
-                      : "border border-white/10 bg-[#101722] text-[#A6B0BD] hover:border-[#46D1BF]/50 hover:text-[#F5F7FA]"
+                      ? "border-[#172B25] bg-[#172B25] font-medium text-[#F3F0E8]"
+                      : "border-[#242522]/[0.12] bg-[#FAF8F3] text-[#52544E] hover:border-[#C66B45] hover:text-[#242522]"
                   }`}
                 >
                   {tag}
@@ -124,55 +112,49 @@ function BlogIndexPage() {
           </div>
 
           {/* Editorial Articles Grid */}
-          <div className="grid gap-5 md:grid-cols-2">
-            {filteredPosts.map((post, idx) => (
-              <motion.article
+          <div className="grid gap-6 md:grid-cols-2">
+            {filteredPosts.map((post) => (
+              <article
                 key={post.slug}
-                initial={reduce ? false : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.5, delay: idx * 0.05 }}
-                className="group flex flex-col justify-between rounded-3xl border border-white/[0.08] bg-[#0C111B]/95 p-7 transition-all duration-300 hover:border-[#46D1BF]/45 sm:p-8"
+                className="group flex flex-col justify-between rounded-[14px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-6 transition-colors duration-150 hover:border-[#C66B45] sm:p-8"
               >
                 <div>
-                  <div className="flex items-start justify-between">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#46D1BF]">
-                      {post.tag}
-                    </span>
-                    <span className="font-accent text-3xl italic text-white/25">{post.number}</span>
+                  <div className="flex items-start justify-between border-b border-[#242522]/[0.08] pb-3.5 font-mono text-[12px]">
+                    <span className="text-[#C66B45]">{post.tag}</span>
+                    <span className="tabular-nums text-[#74766E]">{post.number}</span>
                   </div>
-                  <h2 className="mt-8 font-display text-2xl font-semibold leading-snug tracking-tight text-[#F5F7FA] transition-colors group-hover:text-[#00FFC6] sm:text-3xl">
+                  <h2 className="mt-6 font-display text-2xl font-medium leading-snug tracking-[-0.02em] text-[#242522] transition-colors duration-150 group-hover:text-[#172B25]">
                     <Link to="/blog/$slug" params={{ slug: post.slug }}>
                       {post.title}
                     </Link>
                   </h2>
-                  <p className="mt-3 text-sm leading-7 text-[#A6B0BD]">{post.excerpt}</p>
+                  <p className="mt-3 text-sm leading-6 text-[#52544E]">{post.excerpt}</p>
                 </div>
 
-                <div className="mt-8 flex items-center justify-between border-t border-white/[0.08] pt-5">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A6B0BD]/75">
-                    {post.date} &bull; {post.read}
+                <div className="mt-8 flex items-center justify-between border-t border-[#242522]/[0.08] pt-4">
+                  <span className="font-mono text-[12px] tabular-nums text-[#74766E]">
+                    {post.date} &middot; {post.read}
                   </span>
                   <Link
                     to="/blog/$slug"
                     params={{ slug: post.slug }}
                     aria-label={`Read ${post.title}`}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#101722] text-[#F5F7FA] transition-all group-hover:border-[#00FFC6] group-hover:bg-[#00FFC6] group-hover:text-[#080B12]"
+                    className="flex h-9 w-9 items-center justify-center rounded-[8px] border border-[#242522]/[0.12] bg-[#F3F0E8] text-[#242522] transition-colors duration-150 group-hover:border-[#C66B45] group-hover:bg-[#C66B45] group-hover:text-[#FAF8F3]"
                   >
-                    <ArrowUpRight className="h-4 w-4" />
+                    <ArrowUpRight strokeWidth={1.5} className="h-4 w-4" />
                   </Link>
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         </Container>
       </section>
 
       <FinalCtaSection
-        eyebrow="Have A Harder Question?"
-        title="Let's discuss the next move."
-        subtitle="Turn engineering uncertainty into a clear delivery plan."
-        ctaLabel="Discuss a Project"
+        eyebrow="Have a harder question"
+        title="Let's discuss the next move"
+        subtitle="Turn engineering uncertainty into a clear delivery plan"
+        ctaLabel="Discuss a project"
       />
       <SiteFooter />
     </main>

@@ -1,30 +1,30 @@
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 
 export function Eyebrow({
   children,
   index,
-  invert = false,
+  tone = "light",
   className = "",
 }: {
   children: ReactNode;
   index?: string;
-  invert?: boolean;
+  tone?: "light" | "dark";
   className?: string;
 }) {
+  const isDark = tone === "dark";
+
   return (
     <div
-      className={`inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] ${
-        invert ? "text-[#080B12]/70" : "text-[#46D1BF]"
+      className={`inline-flex items-center gap-2 font-mono text-[12px] leading-4 ${
+        isDark ? "text-[#B4B8A3]" : "text-[#74766E]"
       } ${className}`}
     >
-      <span
-        className={`inline-block h-1.5 w-1.5 rounded-full ${
-          invert ? "bg-[#080B12]" : "bg-[#00FFC6]"
-        }`}
-      />
       {index && (
-        <span className={invert ? "text-[#080B12]/50" : "text-[#A6B0BD]/60"}>{index} /</span>
+        <span
+          className={`tabular-nums font-medium ${isDark ? "text-[#F3F0E8]" : "text-[#242522]"}`}
+        >
+          {index} &middot;
+        </span>
       )}
       <span>{children}</span>
     </div>
@@ -38,6 +38,7 @@ export function SectionIntro({
   titleText,
   body,
   action,
+  tone = "light",
   className = "",
 }: {
   eyebrow: string;
@@ -46,30 +47,43 @@ export function SectionIntro({
   titleText?: string;
   body?: string;
   action?: ReactNode;
+  tone?: "light" | "dark";
   className?: string;
 }) {
-  const reduce = useReducedMotion();
+  const isDark = tone === "dark";
 
   return (
-    <motion.div
-      initial={reduce ? false : { opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px", amount: 0.15 }}
-      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className={`mb-14 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between ${className}`}
+    <div
+      className={`mb-12 grid gap-8 border-b pb-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end ${
+        isDark ? "border-[#F3F0E8]/[0.08]" : "border-[#242522]/[0.08]"
+      } ${className}`}
     >
-      <div className="max-w-3xl">
-        <Eyebrow index={index}>{eyebrow}</Eyebrow>
-        <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,3.9rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-[#F5F7FA]">
+      <div>
+        <Eyebrow index={index} tone={tone}>
+          {eyebrow}
+        </Eyebrow>
+        <h2
+          className={`mt-3 font-display text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.06] tracking-[-0.025em] ${
+            isDark ? "text-[#F3F0E8]" : "text-[#242522]"
+          }`}
+        >
           {titleText ?? title}
         </h2>
       </div>
       {(body || action) && (
-        <div className="flex max-w-md flex-col items-start gap-5 lg:items-start">
-          {body && <p className="text-[15px] leading-7 text-[#A6B0BD] md:text-base">{body}</p>}
+        <div
+          className={`flex flex-col items-start gap-4 lg:border-l lg:pl-8 ${
+            isDark ? "border-[#F3F0E8]/[0.08]" : "border-[#242522]/[0.08]"
+          }`}
+        >
+          {body && (
+            <p className={`text-[15px] leading-6 ${isDark ? "text-[#B4B8A3]" : "text-[#52544E]"}`}>
+              {body}
+            </p>
+          )}
           {action}
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }

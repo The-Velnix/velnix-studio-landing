@@ -98,27 +98,32 @@ export interface BlogPost {
 }
 
 export const BRAND_PALETTE = {
-  deepPurple: "#1A0285",
-  deepTeal: "#1F727E",
-  oceanBlue: "#359CBB",
-  mintTeal: "#46D1BF",
-  electricMint: "#00FFC6",
-  bgMain: "#080B12",
-  bgSecondary: "#101722",
-  textMain: "#F5F7FA",
-  textSecondary: "#A6B0BD",
+  deepForest: "#172B25",
+  deepForestRecessed: "#11211C",
+  warmIvory: "#F3F0E8",
+  warmIvoryPaper: "#FAF8F3",
+  warmStone: "#EAE5D9",
+  burntTerracotta: "#C66B45",
+  richCharcoal: "#242522",
+  charcoalMuted: "#52544E",
+  mutedSage: "#B4B8A3",
+  mutedSageTint: "#E2E4D8",
 } as const;
 
 export const COMPANY_INFO = {
-  name: "The Velnix",
-  wordmark: "THE VELNIX",
-  tagline: "Building Scalable IT Solutions for Tomorrow.",
+  name: "Velnix",
+  legalName: "The Velnix",
+  wordmark: "Velnix",
+  tagline: "Building scalable IT solutions for tomorrow",
+  legacyMissionTagline: "Building scalable IT solutions for tomorrow",
   heroHeadline: {
-    line1: "Ideas are easy.",
-    line2: "Shipping is the art.",
+    line1: "Engineering",
+    line2: "what's next",
   },
   heroSubtext:
-    "We turn ambitious product ideas into dependable digital products through strategy, design, engineering, and intelligent technology.",
+    "We design, engineer and ship web platforms, mobile apps, Go infrastructure and grounded AI with direct founder ownership",
+  heroSupporting:
+    "From foundational product architecture to production software, mobile applications, and applied AI systems, we partner with ambitious companies to build technology that endures.",
   founded: "1 June 2026",
   email: "hello@thevelnix.com",
   address: [
@@ -142,7 +147,7 @@ export const CAPABILITIES: Capability[] = [
     slug: "web-development",
     title: "Web Development",
     shortTitle: "Web",
-    summary: "Modern web applications, SaaS platforms, and full-stack product architectures.",
+    summary: "Modern web applications, SaaS platforms, and full-stack product architectures",
     description:
       "We engineer responsive, high-speed web products from interactive dashboards to customer-facing platforms, balancing refined interface craft with clean, maintainable TypeScript codebases.",
     deliverables: [
@@ -152,7 +157,7 @@ export const CAPABILITIES: Capability[] = [
       "Component libraries and design token systems",
     ],
     labels: ["React", "Next.js", "TypeScript", "TailwindCSS", "Vite"],
-    accent: "#46D1BF",
+    accent: "#C66B45",
     relatedProjects: ["codedog", "inboxfm", "doxify"],
   },
   {
@@ -160,7 +165,7 @@ export const CAPABILITIES: Capability[] = [
     slug: "mobile-app-development",
     title: "Mobile App Development",
     shortTitle: "Mobile",
-    summary: "Cross-platform mobile apps built for smooth native feel and everyday utility.",
+    summary: "Cross-platform mobile apps built for smooth native feel and everyday utility",
     description:
       "From commerce applications to unified SMB workspaces, we build mobile products with offline-first caching, push notification pipelines, and clean state synchronization.",
     deliverables: [
@@ -170,7 +175,7 @@ export const CAPABILITIES: Capability[] = [
       "Integrated payment and booking workflows",
     ],
     labels: ["Flutter", "Dart", "Firebase", "Stripe API", "Offline-First"],
-    accent: "#359CBB",
+    accent: "#172B25",
     relatedProjects: ["biznest"],
   },
   {
@@ -178,7 +183,7 @@ export const CAPABILITIES: Capability[] = [
     slug: "ui-ux-design",
     title: "UI/UX Design",
     shortTitle: "Design",
-    summary: "User-centered interfaces, design systems, and brand-coherent digital experiences.",
+    summary: "User-centered interfaces, design systems, and brand-coherent digital experiences",
     description:
       "We shape complex technical and business workflows into simple, intuitive interfaces—establishing reusable Figma component systems and visual consistency from first wireframe to production.",
     deliverables: [
@@ -188,15 +193,15 @@ export const CAPABILITIES: Capability[] = [
       "Brand-aligned visual & social assets",
     ],
     labels: ["Figma", "Design Systems", "Interaction Design", "Developer UX", "Brand UI"],
-    accent: "#00FFC6",
+    accent: "#C66B45",
     relatedProjects: ["codedog", "veddb", "inboxfm"],
   },
   {
     id: "04",
     slug: "custom-software-development",
-    title: "Custom Software Development",
+    title: "Custom Software Engineering",
     shortTitle: "Software",
-    summary: "Purpose-built software systems tailored around real domain workflows.",
+    summary: "Purpose-built software systems tailored around real domain workflows",
     description:
       "When off-the-shelf software forces teams into workarounds, we design custom platforms, APIs, and developer tools built directly around your operational requirements.",
     deliverables: [
@@ -206,15 +211,15 @@ export const CAPABILITIES: Capability[] = [
       "Automated testing & simulation tooling",
     ],
     labels: ["Go", "Python", "Node.js", "PostgreSQL", "gRPC"],
-    accent: "#46D1BF",
+    accent: "#242522",
     relatedProjects: ["veddb", "fakepe"],
   },
   {
     id: "05",
     slug: "ai-machine-learning",
-    title: "AI & Machine Learning",
+    title: "AI & Intelligent Automation",
     shortTitle: "AI & ML",
-    summary: "Grounded assistants, RAG pipelines, local embeddings, and conversational voice AI.",
+    summary: "Grounded assistants, RAG pipelines, local embeddings, and conversational voice AI",
     description:
       "We move teams beyond fragile AI demos into production systems—combining evaluation sets, vector retrieval, local client-side classifiers, and conversational voice agents with clear fallbacks.",
     deliverables: [
@@ -224,7 +229,7 @@ export const CAPABILITIES: Capability[] = [
       "Conversational voice ordering agents",
     ],
     labels: ["OpenAI API", "LangChain", "Pinecone Vector DB", "Transformers.js", "Voice AI"],
-    accent: "#00FFC6",
+    accent: "#C66B45",
     relatedProjects: ["codedog", "inboxfm", "doxify"],
   },
   {
@@ -232,7 +237,7 @@ export const CAPABILITIES: Capability[] = [
     slug: "business-automation",
     title: "Business Automation",
     shortTitle: "Automation",
-    summary: "Connected workflows that eliminate repetitive manual coordination.",
+    summary: "Connected workflows that eliminate repetitive manual coordination",
     description:
       "We automate billing reconciliation, documentation monitoring, conversational order intake, and team Q&A workflows so operators spend time on decisions instead of manual busywork.",
     deliverables: [
@@ -242,15 +247,15 @@ export const CAPABILITIES: Capability[] = [
       "Conversational customer intake pipelines",
     ],
     labels: ["Slack Bolt SDK", "Stripe Webhooks", "GitHub Actions", "Background Workers"],
-    accent: "#359CBB",
+    accent: "#172B25",
     relatedProjects: ["biznest", "doxify", "codedog"],
   },
   {
     id: "07",
     slug: "product-development",
-    title: "Product Development",
+    title: "Digital Product Development",
     shortTitle: "Product",
-    summary: "End-to-end execution from MVP scope definition to dependable production.",
+    summary: "End-to-end execution from MVP scope definition to dependable production",
     description:
       "One senior team covers product strategy, architectural trade-offs, design, weekly working demos, and production handover—protecting the core user outcome from day one.",
     deliverables: [
@@ -260,15 +265,15 @@ export const CAPABILITIES: Capability[] = [
       "Clean handover & documentation",
     ],
     labels: ["MVP Strategy", "Scope Definition", "Weekly Demos", "Production Handover"],
-    accent: "#46D1BF",
+    accent: "#C66B45",
     relatedProjects: ["biznest", "codedog", "fakepe"],
   },
   {
     id: "08",
     slug: "cloud-backend-solutions",
-    title: "Cloud & Backend Solutions",
+    title: "Cloud & Backend Engineering",
     shortTitle: "Cloud",
-    summary: "Observable infrastructure, low-latency cores, and containerized deployments.",
+    summary: "Observable infrastructure, low-latency cores, and containerized deployments",
     description:
       "We build backend systems with visibility designed in—using Go, Redis, PostgreSQL, Docker, and eBPF profiling so performance spikes and system flows stay transparent in production.",
     deliverables: [
@@ -278,15 +283,15 @@ export const CAPABILITIES: Capability[] = [
       "Memory & latency profiling instrumentation",
     ],
     labels: ["Docker", "Redis", "FastAPI", "WebSockets", "eBPF Profiling"],
-    accent: "#359CBB",
+    accent: "#242522",
     relatedProjects: ["veddb", "fakepe"],
   },
   {
     id: "09",
     slug: "digital-transformation",
-    title: "Digital Transformation",
-    shortTitle: "Transformation",
-    summary: "Unifying fragmented operations into coherent, scalable digital platforms.",
+    title: "Operational Modernization",
+    shortTitle: "Modernization",
+    summary: "Unifying fragmented operations into coherent, scalable digital platforms",
     description:
       "We help businesses replace disconnected spreadsheets, chats, and manual processes with unified web, mobile, and automated systems built for long-term adaptability.",
     deliverables: [
@@ -301,7 +306,7 @@ export const CAPABILITIES: Capability[] = [
       "System Integration",
       "Technical Direction",
     ],
-    accent: "#00FFC6",
+    accent: "#172B25",
     relatedProjects: ["biznest", "doxify"],
   },
 ];
@@ -380,7 +385,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     name: "CodeDog",
     category: "AI / Developer tools",
     filterGroup: "ai-dev",
-    tagline: "AI-assisted security reviews directly in developer pull requests.",
+    tagline: "AI-assisted security reviews directly in developer pull requests",
     description:
       "CodeDog bridges the gap between complex static analysis and active developer workflows. By running automated scans on incoming Git diffs and explaining vulnerabilities in plain language, it turns security checks from an engineering bottleneck into a collaborative step.",
     challenge:
@@ -395,7 +400,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tech: ["React", "TypeScript", "Python", "FastAPI", "OpenAI API", "Docker"],
     mark: "CD",
-    accent: "#00FFC6",
+    accent: "#C66B45",
     mockupType: "codedog",
     specs: [
       { label: "Domain", value: "AI / DevSecOps" },
@@ -408,7 +413,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     name: "VedDB",
     category: "Infrastructure",
     filterGroup: "infra",
-    tagline: "High-performance key-value database designed for operational clarity.",
+    tagline: "High-performance key-value database designed for operational clarity",
     description:
       "VedDB is a lightweight in-memory key-value database written in Go. Built for speed, its core design focuses on visibility, exposing database hit rates, command flows, and memory usage through a real-time terminal interface and reactive web dashboard.",
     challenge:
@@ -423,7 +428,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tech: ["Go", "React", "TailwindCSS", "WebSockets", "gRPC", "eBPF Profiling"],
     mark: "VD",
-    accent: "#359CBB",
+    accent: "#172B25",
     mockupType: "veddb",
     specs: [
       { label: "Domain", value: "Infrastructure" },
@@ -436,7 +441,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     name: "BizNest",
     category: "Mobile / SMB",
     filterGroup: "mobile",
-    tagline: "Unified workspace app consolidating invoicing, chats, and scheduling.",
+    tagline: "Unified workspace app consolidating invoicing, chats, and scheduling",
     description:
       "BizNest brings operational coherence to small business owners. Rather than bouncing between three separate tools to send invoices, talk to customers, and schedule staff, BizNest merges all client actions into a single mobile application built on top of a centralized workspace.",
     challenge:
@@ -451,7 +456,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tech: ["Flutter", "Dart", "Node.js", "PostgreSQL", "Stripe API", "Firebase"],
     mark: "BN",
-    accent: "#46D1BF",
+    accent: "#C66B45",
     mockupType: "biznest",
     specs: [
       { label: "Domain", value: "Mobile / SMB" },
@@ -464,7 +469,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     name: "InboxFM",
     category: "AI / Productivity",
     filterGroup: "ai-dev",
-    tagline: "AI-native email assistant designed for priority-driven workflows.",
+    tagline: "AI-native email assistant designed for priority-driven workflows",
     description:
       "InboxFM uses local embedding models running directly in the browser to organize and summarize inbound emails. It prioritizes correspondence requiring actions and summarizes complex threads, saving professionals hours of inbox sorting every day.",
     challenge:
@@ -479,7 +484,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tech: ["React / Vite", "TypeScript", "Transformers.js", "Redis", "Node.js IMAP", "PostgreSQL"],
     mark: "IF",
-    accent: "#359CBB",
+    accent: "#172B25",
     mockupType: "inboxfm",
     specs: [
       { label: "Domain", value: "AI / Productivity" },
@@ -492,7 +497,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     name: "Doxify",
     category: "AI / Documentation",
     filterGroup: "ai-dev",
-    tagline: "Outdated-page scanner and automated team QA assistant.",
+    tagline: "Outdated-page scanner and automated team QA assistant",
     description:
       "Doxify monitors your engineering wikis and Slack threads. By indexing code changes and detecting when document files fall out of sync with production code, it prevents document decay and automatically answers developer questions.",
     challenge:
@@ -507,7 +512,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tech: ["Next.js", "Python", "LangChain", "Pinecone Vector DB", "Slack Bolt SDK", "PostgreSQL"],
     mark: "DX",
-    accent: "#00FFC6",
+    accent: "#C66B45",
     mockupType: "doxify",
     specs: [
       { label: "Domain", value: "AI / Documentation" },
@@ -520,7 +525,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     name: "FakePE",
     category: "Fintech / Developer tools",
     filterGroup: "fintech",
-    tagline: "API sandbox enabling developers to test edge-case payment flows.",
+    tagline: "API sandbox enabling developers to test edge-case payment flows",
     description:
       "FakePE simulates credit card processing behaviors and network events. It allows engineering teams to trigger bank declines, webhooks, and rate-limits programmatically to build bulletproof transaction loops.",
     challenge:
@@ -535,7 +540,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tech: ["React", "TypeScript", "Go", "PostgreSQL", "Redis Webhooks", "Docker Compose"],
     mark: "FP",
-    accent: "#46D1BF",
+    accent: "#172B25",
     mockupType: "fakepe",
     specs: [
       { label: "Domain", value: "Fintech / Dev Tools" },
@@ -549,39 +554,44 @@ export const OPERATING_PRINCIPLES: OperatingPrinciple[] = [
   {
     iconKey: "compass",
     n: "01",
-    title: "Business-First Thinking",
+    title: "Thoughtful Engineering",
     description:
-      "We focus on understanding the actual business problem before choosing the technology.",
+      "Every architectural call balances immediate delivery speed against long-term operational clarity and maintainability.",
   },
   {
     iconKey: "blocks",
     n: "02",
-    title: "Scalable Technology",
-    description: "We build solutions with future growth, maintainability, and scalability in mind.",
+    title: "Product-Oriented Thinking",
+    description:
+      "We interrogate the underlying user workflow and business outcome before selecting a framework or writing code.",
   },
   {
     iconKey: "layers",
     n: "03",
-    title: "User-Centered Design",
-    description: "We focus on creating digital experiences that are simple, intuitive, and useful.",
-  },
-  {
-    iconKey: "signal",
-    n: "04",
-    title: "Transparent Communication",
-    description: "We believe in clear communication throughout the development process.",
-  },
-  {
-    iconKey: "check",
-    n: "05",
-    title: "Quality-Focused Development",
-    description: "We focus on writing reliable, maintainable, and production-ready solutions.",
+    title: "High-Quality Execution",
+    description:
+      "Typed contracts, predictable component systems, and clean visual craft from initial wireframe to shipped build.",
   },
   {
     iconKey: "chart",
+    n: "04",
+    title: "Scalable Architecture",
+    description:
+      "Systems designed cleanly around growth, data integrity, and observability so complexity stays manageable.",
+  },
+  {
+    iconKey: "signal",
+    n: "05",
+    title: "Transparent Communication",
+    description:
+      "Direct access to the builders, concise written decisions, shared boards, and working demos every single week.",
+  },
+  {
+    iconKey: "check",
     n: "06",
-    title: "Long-Term Thinking",
-    description: "We build solutions with continuous improvement and long-term value in mind.",
+    title: "Long-Term Technical Support",
+    description:
+      "Structured repository handover, clear runbooks, and ongoing iteration grounded in real usage after launch.",
   },
 ];
 
@@ -615,9 +625,9 @@ export const WORKING_STANDARDS: WorkingStandard[] = [
 export const PROCESS_STAGES: ProcessStage[] = [
   {
     id: "01",
-    phase: "Discovery",
+    phase: "Discover",
     label: "Align",
-    title: "Goals, users, constraints and the smallest useful release.",
+    title: "Goals, users, constraints and the smallest useful release",
     detail:
       "We define the target user, the outcome that matters and the smallest version worth building before design or engineering begins.",
     outputs: [
@@ -628,43 +638,51 @@ export const PROCESS_STAGES: ProcessStage[] = [
   },
   {
     id: "02",
-    phase: "Direction",
-    label: "Shape",
-    title: "Flows, architecture, delivery plan and a transparent proposal.",
+    phase: "Strategize",
+    label: "Architect",
+    title: "System topology, milestones and a transparent delivery plan",
     detail:
-      "We map the product structure, make the important technical calls and turn uncertainty into a plan the whole team can trust.",
-    outputs: ["System & data architecture", "UI/UX structure & flows", "Milestone & cost proposal"],
-  },
-  {
-    id: "03",
-    phase: "Delivery",
-    label: "Build",
-    title: "Weekly working software, tight feedback and continuous quality checks.",
-    detail:
-      "You see working software every week. Decisions stay visible and quality is checked continuously instead of saved for the end.",
-    outputs: ["Weekly live builds", "Shared delivery board", "Continuous code & QA reviews"],
-  },
-  {
-    id: "04",
-    phase: "Release",
-    label: "Launch",
-    title: "Production deployment, analytics, monitoring and team handover.",
-    detail:
-      "Release, monitoring and handover move as one plan so launch stays calm and your team can take ownership cleanly.",
+      "We map the data models, make the critical technical trade-offs early and convert ambiguity into a roadmap the whole team can trust.",
     outputs: [
-      "Production environment",
-      "Observability & telemetry",
-      "Repository & runbook handover",
+      "System & data architecture",
+      "Technical risk & stack review",
+      "Milestone & cost proposal",
     ],
   },
   {
-    id: "05",
-    phase: "Iteration",
-    label: "Improve",
-    title: "Support, learning and focused iterations after real users arrive.",
+    id: "03",
+    phase: "Design",
+    label: "Craft",
+    title: "Information hierarchy, interface systems and tested user flows",
     detail:
-      "Real usage and feedback decide what improves next, giving every follow-up iteration a clear reason to exist.",
-    outputs: ["Post-launch monitoring", "Evidence-led enhancements", "Long-term scaling sprints"],
+      "We translate complex requirements into clean, intuitive UI structures and reusable component tokens built for effortless engineering.",
+    outputs: [
+      "Information architecture",
+      "Interactive UI/UX prototypes",
+      "Component & token library",
+    ],
+  },
+  {
+    id: "04",
+    phase: "Engineer",
+    label: "Build",
+    title: "Weekly working software, tight feedback and continuous QA",
+    detail:
+      "You inspect working software every week. Engineering decisions stay transparent and reliability checks run continuously.",
+    outputs: ["Weekly live builds", "Shared delivery board", "Continuous code & QA reviews"],
+  },
+  {
+    id: "05",
+    phase: "Launch & Evolve",
+    label: "Scale",
+    title: "Production release, telemetry, handover and focused iteration",
+    detail:
+      "Deployment, monitoring and repository handover move as one plan—followed by measured improvements informed by real usage.",
+    outputs: [
+      "Production environment",
+      "Observability & telemetry",
+      "Runbook handover & iteration",
+    ],
   },
 ];
 

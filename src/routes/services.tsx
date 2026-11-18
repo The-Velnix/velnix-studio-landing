@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Check } from "lucide-react";
 import { FinalCtaSection } from "@/components/final-cta";
 import { Eyebrow, SectionIntro } from "@/components/section";
@@ -9,11 +8,11 @@ import { CAPABILITIES, CASE_STUDIES, ENGAGEMENT_MODELS } from "@/lib/velnix-data
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services & Capabilities | The Velnix" },
+      { title: "Services & capabilities | Velnix" },
       {
         name: "description",
         content:
-          "Web development, mobile app development, UI/UX design, custom software, AI & machine learning, business automation, cloud backend, and digital transformation.",
+          "Web development, mobile application development, UI/UX design, custom software engineering, AI & automation, product development, and cloud backend solutions.",
       },
     ],
   }),
@@ -21,47 +20,33 @@ export const Route = createFileRoute("/services")({
 });
 
 function ServicesPage() {
-  const reduce = useReducedMotion();
-
   return (
-    <main className="min-h-screen bg-[#080B12] text-[#F5F7FA]">
+    <main className="min-h-screen bg-[#F3F0E8] text-[#242522]">
       <SiteHeader />
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-white/[0.08] pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-55 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
-        <div className="pointer-events-none absolute -left-24 top-12 h-80 w-80 rounded-full bg-[#1A0285]/45 blur-[130px]" />
-        <div className="pointer-events-none absolute right-0 top-10 h-80 w-80 rounded-full bg-[#1F727E]/30 blur-[130px]" />
-
-        <Container className="relative z-10">
+      <section className="border-b border-[#242522]/[0.08] bg-[#F3F0E8] pt-32 pb-16 md:pt-36 md:pb-24">
+        <Container>
           <div className="max-w-4xl">
-            <Eyebrow index="Services">Capabilities &amp; Engagements</Eyebrow>
-            <motion.h1
-              initial={reduce ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-5 font-display text-[clamp(2.6rem,6vw,5.25rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-[#F5F7FA]"
-            >
-              Product strategy, design, and engineering under{" "}
-              <span className="font-accent italic font-normal text-[#46D1BF]">
-                one accountable roof.
-              </span>
-            </motion.h1>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-[#A6B0BD] sm:text-lg">
+            <Eyebrow index="Services">Capabilities &amp; engagements</Eyebrow>
+            <h1 className="mt-4 font-display text-[clamp(2.4rem,5.5vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#242522]">
+              Product strategy, design, and engineering under one accountable studio
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-[#52544E] sm:text-lg">
               From initial product direction to production-grade software, AI pipelines, and cloud
               systems, every engagement is built to solve real operational problems without handoff
               gaps.
             </p>
 
             {/* Quick Anchor Strip */}
-            <div className="mt-10 flex flex-wrap gap-2">
+            <div className="mt-8 flex flex-wrap gap-2">
               {CAPABILITIES.map((cap) => (
                 <a
                   key={cap.id}
                   href={`#${cap.slug}`}
-                  className="rounded-full border border-white/10 bg-[#101722] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-[#A6B0BD] transition-colors hover:border-[#00FFC6]/60 hover:text-[#00FFC6]"
+                  className="rounded-[6px] border border-[#242522]/[0.12] bg-[#FAF8F3] px-3 py-1.5 font-mono text-[12px] tabular-nums text-[#242522] transition-colors duration-150 hover:border-[#C66B45] hover:bg-[#172B25] hover:text-[#F3F0E8]"
                 >
-                  {cap.id}. {cap.shortTitle}
+                  {cap.id} &middot; {cap.shortTitle}
                 </a>
               ))}
             </div>
@@ -69,95 +54,86 @@ function ServicesPage() {
         </Container>
       </section>
 
-      {/* Nine Core Capabilities */}
-      <section className="border-b border-white/[0.08] py-20 md:py-28">
+      {/* Nine Core Capabilities Directory */}
+      <section className="border-b border-[#242522]/[0.08] bg-[#F3F0E8] py-20 md:py-24">
         <Container>
           <SectionIntro
             index="01"
-            eyebrow="Core Capabilities"
-            titleText="End-to-end digital product disciplines."
+            eyebrow="Core capabilities"
+            titleText="End-to-end digital product disciplines"
             body="Explore how each discipline translates business requirements into maintainable architecture and refined user experiences."
           />
 
           <div className="space-y-6">
-            {CAPABILITIES.map((cap, idx) => {
+            {CAPABILITIES.map((cap) => {
               const related = CASE_STUDIES.filter((cs) => cap.relatedProjects.includes(cs.id));
               return (
-                <motion.article
+                <article
                   id={cap.slug}
                   key={cap.id}
-                  initial={reduce ? false : { opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.55, delay: idx * 0.03 }}
-                  className="scroll-mt-28 overflow-hidden rounded-3xl border border-white/[0.08] bg-[#101722]/65 p-7 transition-colors hover:border-[#46D1BF]/40 sm:p-10"
+                  className="scroll-mt-24 rounded-[14px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-6 sm:p-8"
                 >
                   <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
                     <div>
-                      <div className="flex items-center gap-3">
-                        <span className="font-mono text-xs font-semibold text-[#00FFC6]">
-                          {cap.id}
-                        </span>
-                        <span className="h-px w-8 bg-white/15" />
-                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#46D1BF]">
-                          {cap.shortTitle}
-                        </span>
+                      <div className="flex items-center gap-3 font-mono text-[12px]">
+                        <span className="font-medium tabular-nums text-[#C66B45]">{cap.id}</span>
+                        <span className="h-px w-6 bg-[#242522]/[0.12]" />
+                        <span className="text-[#74766E]">{cap.shortTitle}</span>
                       </div>
-                      <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-[#F5F7FA] sm:text-4xl">
+                      <h2 className="mt-3 font-display text-2xl font-medium tracking-[-0.02em] text-[#242522] sm:text-3xl">
                         {cap.title}
                       </h2>
-                      <p className="mt-2 text-sm font-medium text-[#46D1BF]">{cap.summary}</p>
-                      <p className="mt-4 text-sm leading-7 text-[#A6B0BD] sm:text-[15px]">
+                      <p className="mt-2 text-base font-medium text-[#172B25]">{cap.summary}</p>
+                      <p className="mt-3 text-sm leading-7 text-[#52544E] sm:text-[15px]">
                         {cap.description}
                       </p>
 
                       {related.length > 0 && (
-                        <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-white/[0.07] pt-5">
-                          <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#A6B0BD]/70">
-                            Applied in:
-                          </span>
+                        <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[#242522]/[0.08] pt-5">
+                          <span className="font-mono text-[12px] text-[#74766E]">Applied in:</span>
                           {related.map((cs) => (
                             <Link
                               key={cs.id}
                               to="/work/$id"
                               params={{ id: cs.id }}
-                              className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#080B12] px-3 py-1 text-xs font-medium text-[#F5F7FA] transition-colors hover:border-[#00FFC6] hover:text-[#00FFC6]"
+                              className="inline-flex items-center gap-1 rounded-[6px] border border-[#242522]/[0.12] bg-[#F3F0E8] px-3 py-1 text-xs font-medium text-[#242522] transition-colors duration-150 hover:border-[#C66B45] hover:bg-[#172B25] hover:text-[#F3F0E8]"
                             >
                               {cs.name}
-                              <ArrowUpRight className="h-3 w-3" />
+                              <ArrowUpRight strokeWidth={1.5} className="h-3 w-3 text-[#C66B45]" />
                             </Link>
                           ))}
                         </div>
                       )}
                     </div>
 
-                    <div className="flex flex-col justify-between rounded-2xl border border-white/[0.07] bg-[#080B12]/70 p-6">
+                    <div className="flex flex-col justify-between rounded-[10px] border border-[#242522]/[0.08] bg-[#EAE5D9] p-6">
                       <div>
-                        <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#46D1BF]">
-                          Key Deliverables
-                        </p>
+                        <p className="font-mono text-[12px] text-[#172B25]">Key deliverables</p>
                         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                           {cap.deliverables.map((d) => (
                             <li
                               key={d}
-                              className="flex items-start gap-2.5 text-xs leading-5 text-[#F5F7FA]/90"
+                              className="flex items-start gap-2.5 text-sm leading-5 text-[#242522]"
                             >
-                              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#00FFC6]" />
+                              <Check
+                                strokeWidth={1.5}
+                                className="mt-0.5 h-4 w-4 shrink-0 text-[#C66B45]"
+                              />
                               <span>{d}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
-                      <div className="mt-6 border-t border-white/[0.07] pt-5">
-                        <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.2em] text-[#A6B0BD]/70">
-                          Technologies &amp; Practices
+                      <div className="mt-6 border-t border-[#242522]/[0.08] pt-5">
+                        <p className="mb-3 font-mono text-[12px] text-[#74766E]">
+                          Technologies &amp; practices
                         </p>
                         <div className="flex flex-wrap gap-2">
                           {cap.labels.map((lbl) => (
                             <span
                               key={lbl}
-                              className="rounded-full border border-white/10 bg-[#101722] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#A6B0BD]"
+                              className="rounded-[6px] border border-[#242522]/[0.08] bg-[#FAF8F3] px-2.5 py-1 font-mono text-[12px] text-[#242522]"
                             >
                               {lbl}
                             </span>
@@ -166,7 +142,7 @@ function ServicesPage() {
                       </div>
                     </div>
                   </div>
-                </motion.article>
+                </article>
               );
             })}
           </div>
@@ -174,49 +150,42 @@ function ServicesPage() {
       </section>
 
       {/* Engagement Models */}
-      <section className="border-b border-white/[0.08] bg-[#101722]/35 py-20 md:py-28">
+      <section className="border-b border-[#242522]/[0.08] bg-[#172B25] py-20 text-[#F3F0E8] md:py-24">
         <Container>
           <SectionIntro
             index="02"
-            eyebrow="Ways To Work Together"
-            titleText="Four focused engagement models."
+            tone="dark"
+            eyebrow="Ways to work together"
+            titleText="Four focused engagement structures"
             body="Choose the structure aligned with your product stage. We confirm exact scope, milestones, and deliverables after discovery."
           />
 
           <div className="grid gap-6 md:grid-cols-2">
-            {ENGAGEMENT_MODELS.map((model, idx) => (
-              <motion.article
+            {ENGAGEMENT_MODELS.map((model) => (
+              <article
                 key={model.n}
-                initial={reduce ? false : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: idx * 0.06 }}
-                className="flex flex-col justify-between rounded-3xl border border-white/[0.08] bg-[#0C111B]/95 p-8 transition-colors hover:border-[#00FFC6]/40"
+                className="flex flex-col justify-between rounded-[14px] border border-[#F3F0E8]/[0.1] bg-[#11211C] p-7"
               >
                 <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-semibold text-[#00FFC6]">
-                      {model.n}
-                    </span>
-                    <span className="rounded-full border border-white/10 bg-[#101722] px-3 py-1 font-mono text-[9px] uppercase tracking-wider text-[#46D1BF]">
-                      {model.time}
-                    </span>
+                  <div className="flex items-center justify-between border-b border-[#F3F0E8]/[0.08] pb-4 font-mono text-[12px] tabular-nums">
+                    <span className="font-medium text-[#C66B45]">{model.n}</span>
+                    <span className="text-[#B4B8A3]">{model.time}</span>
                   </div>
-                  <h3 className="mt-5 font-display text-3xl font-semibold text-[#F5F7FA]">
+                  <h3 className="mt-5 font-display text-2xl font-medium text-[#F3F0E8]">
                     {model.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-7 text-[#A6B0BD]">{model.text}</p>
+                  <p className="mt-3 text-sm leading-7 text-[#B4B8A3]">{model.text}</p>
                 </div>
 
-                <div className="mt-7 grid gap-2.5 border-t border-white/[0.08] pt-6 sm:grid-cols-2">
+                <div className="mt-7 grid gap-2.5 border-t border-[#F3F0E8]/[0.08] pt-6 sm:grid-cols-2">
                   {model.includes.map((inc) => (
-                    <div key={inc} className="flex items-center gap-2 text-xs text-[#F5F7FA]/90">
-                      <Check className="h-3.5 w-3.5 shrink-0 text-[#00FFC6]" />
+                    <div key={inc} className="flex items-center gap-2 text-xs text-[#F3F0E8]/90">
+                      <Check strokeWidth={1.5} className="h-3.5 w-3.5 shrink-0 text-[#C66B45]" />
                       <span>{inc}</span>
                     </div>
                   ))}
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         </Container>
