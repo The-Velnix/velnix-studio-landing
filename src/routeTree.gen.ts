@@ -14,7 +14,6 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as ProcessRouteImport } from './routes/process'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -49,11 +48,6 @@ const ContactRoute = ContactRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProcessRoute = ProcessRouteImport.update({
-  id: '/process',
-  path: '/process',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesRoute = ServicesRouteImport.update({
@@ -113,7 +107,6 @@ export interface FileRoutesByFullPath {
   '/blog': typeof BlogRouteWithChildren
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
-  '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
   '/team': typeof TeamRouteWithChildren
   '/terms': typeof TermsRoute
@@ -130,7 +123,6 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
-  '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
   '/terms': typeof TermsRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -147,7 +139,6 @@ export interface FileRoutesById {
   '/blog': typeof BlogRouteWithChildren
   '/contact': typeof ContactRoute
   '/privacy': typeof PrivacyRoute
-  '/process': typeof ProcessRoute
   '/services': typeof ServicesRoute
   '/team': typeof TeamRouteWithChildren
   '/terms': typeof TermsRoute
@@ -167,7 +158,6 @@ export interface FileRouteTypes {
     | '/blog'
     | '/contact'
     | '/privacy'
-    | '/process'
     | '/services'
     | '/team'
     | '/terms'
@@ -184,7 +174,6 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/privacy'
-    | '/process'
     | '/services'
     | '/terms'
     | '/blog/$slug'
@@ -200,7 +189,6 @@ export interface FileRouteTypes {
     | '/blog'
     | '/contact'
     | '/privacy'
-    | '/process'
     | '/services'
     | '/team'
     | '/terms'
@@ -219,7 +207,6 @@ export interface RootRouteChildren {
   BlogRoute: typeof BlogRouteWithChildren
   ContactRoute: typeof ContactRoute
   PrivacyRoute: typeof PrivacyRoute
-  ProcessRoute: typeof ProcessRoute
   ServicesRoute: typeof ServicesRoute
   TeamRoute: typeof TeamRouteWithChildren
   TermsRoute: typeof TermsRoute
@@ -261,13 +248,6 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/process': {
-      id: '/process'
-      path: '/process'
-      fullPath: '/process'
-      preLoaderRoute: typeof ProcessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -385,7 +365,6 @@ const rootRouteChildren: RootRouteChildren = {
   BlogRoute: BlogRouteWithChildren,
   ContactRoute: ContactRoute,
   PrivacyRoute: PrivacyRoute,
-  ProcessRoute: ProcessRoute,
   ServicesRoute: ServicesRoute,
   TeamRoute: TeamRouteWithChildren,
   TermsRoute: TermsRoute,

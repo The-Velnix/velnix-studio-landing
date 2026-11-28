@@ -113,10 +113,8 @@ const NAV_ITEMS = [
   { label: "Home", to: "/", ariaLabel: "Go to Velnix home page" },
   { label: "Services", to: "/services", ariaLabel: "Explore Velnix services and capabilities" },
   { label: "Work", to: "/work", ariaLabel: "View selected Velnix projects" },
-  { label: "Process", to: "/process", ariaLabel: "See how Velnix works" },
   { label: "About", to: "/about", ariaLabel: "Learn about Velnix" },
   { label: "Insights", to: "/blog", ariaLabel: "Read Velnix engineering insights" },
-  { label: "Contact", to: "/contact", ariaLabel: "Contact Velnix" },
 ] as const;
 
 export function SiteHeader() {
@@ -231,7 +229,7 @@ export function SiteHeader() {
             <div>
               <div className="flex items-center justify-between border-b border-[#F3F0E8]/[0.08] pb-3 font-mono text-[12px] text-[#B4B8A3]">
                 <span>Directory</span>
-                <span className="tabular-nums text-[#C66B45]">01 &ndash; 07</span>
+                <span className="tabular-nums text-[#C66B45]">01 &ndash; 05</span>
               </div>
 
               <nav
@@ -363,7 +361,6 @@ export function SiteFooter() {
                 { label: "Home", href: "/" },
                 { label: "Services", href: "/services" },
                 { label: "Work", href: "/work" },
-                { label: "Process", href: "/process" },
                 { label: "About", href: "/about" },
                 { label: "Insights", href: "/blog" },
                 { label: "Contact", href: "/contact" },

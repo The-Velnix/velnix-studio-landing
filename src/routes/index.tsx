@@ -10,20 +10,16 @@ import {
 } from "@/components/ui/accordion";
 import { FinalCtaSection } from "@/components/final-cta";
 import { HeroVisual } from "@/components/hero-visual";
-import { ProjectMockup } from "@/components/project-mockups";
 import { Eyebrow, SectionIntro } from "@/components/section";
 import { Container, SiteFooter, SiteHeader } from "@/components/site-shell";
 import {
   BLOG_POSTS,
   CAPABILITIES,
-  CASE_STUDIES,
   COMPANY_INFO,
   ENGAGEMENT_MODELS,
   FAQS,
-  FOUNDERS,
   OPERATING_PRINCIPLES,
   PROCESS_STAGES,
-  TECH_ECOSYSTEM,
 } from "@/lib/velnix-data";
 
 export const Route = createFileRoute("/")({
@@ -51,9 +47,7 @@ function LandingPage() {
     <main className="min-h-screen bg-[#F3F0E8] text-[#242522]">
       <SiteHeader />
       <HeroSection />
-      <SelectedWorkSection />
       <CapabilitiesSection />
-      <AboutSection />
       <ProcessSection />
       <WhyVelnixSection />
       <InsightsAndFaqSection />
@@ -142,285 +136,7 @@ function HeroSection() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Section 02 — Selected Work                                                 */
-/* -------------------------------------------------------------------------- */
-
-function SelectedWorkSection() {
-  const [codedog, veddb, biznest, inboxfm, doxify, fakepe] = CASE_STUDIES;
-
-  return (
-    <section id="work" className="border-b border-[#242522]/[0.08] bg-[#F3F0E8] py-20 md:py-28">
-      <Container>
-        <SectionIntro
-          index="01"
-          eyebrow="Selected work"
-          titleText="Software built for concrete operational problems"
-          body="Six shipped products and developer platforms across AI security reviews, in-memory telemetry databases, SMB mobile workspaces, and payment gateways."
-          action={
-            <Link
-              to="/work"
-              className="group inline-flex items-center gap-2 text-sm font-medium text-[#172B25] transition-colors duration-150 hover:text-[#C66B45]"
-            >
-              <span>View all case studies</span>
-              <ArrowUpRight
-                strokeWidth={1.5}
-                className="h-4 w-4 text-[#74766E] transition-colors group-hover:text-[#C66B45]"
-              />
-            </Link>
-          }
-        />
-
-        {/* Spread 01 — Flagship CodeDog */}
-        <article className="rounded-[18px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-6 sm:p-10">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-            <div>
-              <div className="flex flex-wrap items-center gap-3 border-b border-[#242522]/[0.08] pb-4 font-mono text-[12px] text-[#74766E]">
-                <span className="rounded-[4px] bg-[#C66B45]/[0.12] px-2.5 py-0.5 text-[#C66B45]">
-                  Case 01 &middot; Flagship
-                </span>
-                <span>{codedog.category}</span>
-              </div>
-
-              <h3 className="mt-6 font-display text-3xl font-medium tracking-[-0.025em] text-[#242522] sm:text-4xl">
-                {codedog.name}
-              </h3>
-
-              <p className="mt-2.5 text-base font-medium text-[#172B25]">{codedog.tagline}</p>
-
-              <p className="mt-4 max-w-xl text-sm leading-7 text-[#52544E] sm:text-[15px]">
-                {codedog.description}
-              </p>
-
-              <div className="mt-6 flex flex-wrap gap-2">
-                {codedog.tech.map((t) => (
-                  <span key={t} className="velnix-keycap">
-                    {t}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-8">
-                <Link
-                  to="/work/$id"
-                  params={{ id: codedog.id }}
-                  className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-[#172B25] px-5 text-sm font-medium text-[#F3F0E8] transition-colors duration-150 hover:bg-[#C66B45]"
-                >
-                  <span>Read case study</span>
-                  <ArrowUpRight strokeWidth={1.5} className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-
-            <div>
-              <ProjectMockup project={codedog} />
-            </div>
-          </div>
-        </article>
-
-        {/* Spread 02 & 03 — Asymmetric 7 / 5 Pair */}
-        <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          <article className="flex flex-col justify-between rounded-[14px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-6 sm:p-8 lg:col-span-7">
-            <div>
-              <div className="flex items-center justify-between border-b border-[#242522]/[0.08] pb-3 font-mono text-[12px] text-[#74766E]">
-                <span>Case 02 &middot; {veddb.category}</span>
-                <span>{veddb.mark}</span>
-              </div>
-              <h3 className="mt-5 font-display text-2xl font-medium tracking-[-0.02em] text-[#242522] sm:text-3xl">
-                <Link
-                  to="/work/$id"
-                  params={{ id: veddb.id }}
-                  className="transition-colors duration-150 hover:text-[#C66B45]"
-                >
-                  {veddb.name}
-                </Link>
-              </h3>
-              <p className="mt-2.5 text-sm leading-7 text-[#52544E]">{veddb.description}</p>
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {veddb.tech.map((t) => (
-                  <span key={t} className="velnix-keycap">
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-6 space-y-4">
-              <ProjectMockup project={veddb} compact />
-              <Link
-                to="/work/$id"
-                params={{ id: veddb.id }}
-                className="group inline-flex items-center gap-2 text-sm font-medium text-[#172B25] hover:text-[#C66B45]"
-              >
-                <span>View case study</span>
-                <ArrowUpRight
-                  strokeWidth={1.5}
-                  className="h-4 w-4 text-[#74766E] group-hover:text-[#C66B45]"
-                />
-              </Link>
-            </div>
-          </article>
-
-          <article className="flex flex-col justify-between rounded-[14px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-6 sm:p-8 lg:col-span-5">
-            <div>
-              <div className="flex items-center justify-between border-b border-[#242522]/[0.08] pb-3 font-mono text-[12px] text-[#74766E]">
-                <span>Case 03 &middot; {biznest.category}</span>
-                <span>{biznest.mark}</span>
-              </div>
-              <h3 className="mt-5 font-display text-2xl font-medium tracking-[-0.02em] text-[#242522] sm:text-3xl">
-                <Link
-                  to="/work/$id"
-                  params={{ id: biznest.id }}
-                  className="transition-colors duration-150 hover:text-[#C66B45]"
-                >
-                  {biznest.name}
-                </Link>
-              </h3>
-              <p className="mt-2 text-sm font-medium text-[#172B25]">{biznest.tagline}</p>
-              <p className="mt-2.5 text-sm leading-7 text-[#52544E]">{biznest.challenge}</p>
-            </div>
-
-            <div className="mt-6 space-y-4">
-              <ProjectMockup project={biznest} compact />
-              <Link
-                to="/work/$id"
-                params={{ id: biznest.id }}
-                className="group inline-flex items-center gap-2 text-sm font-medium text-[#172B25] hover:text-[#C66B45]"
-              >
-                <span>View case study</span>
-                <ArrowUpRight
-                  strokeWidth={1.5}
-                  className="h-4 w-4 text-[#74766E] group-hover:text-[#C66B45]"
-                />
-              </Link>
-            </div>
-          </article>
-        </div>
-
-        {/* Spread 04 — Deep Forest Green Dark Band (InboxFM) */}
-        <article className="mt-6 rounded-[18px] border border-[#242522]/[0.12] bg-[#172B25] p-6 text-[#F3F0E8] sm:p-10">
-          <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr]">
-            <div>
-              <ProjectMockup project={inboxfm} compact tone="dark" />
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between border-b border-[#F3F0E8]/[0.08] pb-4 font-mono text-[12px] text-[#B4B8A3]">
-                <span className="text-[#C66B45]">Case 04 &middot; {inboxfm.category}</span>
-                <span>{inboxfm.mark}</span>
-              </div>
-
-              <h3 className="mt-6 font-display text-3xl font-medium tracking-[-0.025em] text-[#F3F0E8]">
-                {inboxfm.name}
-              </h3>
-
-              <p className="mt-2 text-base text-[#B4B8A3]">{inboxfm.tagline}</p>
-
-              <p className="mt-4 text-sm leading-7 text-[#B4B8A3] sm:text-[15px]">
-                {inboxfm.description}
-              </p>
-
-              <div className="mt-6 flex flex-wrap gap-2">
-                {inboxfm.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-[6px] border border-[#F3F0E8]/[0.12] bg-[#11211C] px-2.5 py-1 font-mono text-[12px] text-[#F3F0E8]"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-8">
-                <Link
-                  to="/work/$id"
-                  params={{ id: inboxfm.id }}
-                  className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-[#C66B45] px-5 text-sm font-medium text-[#FAF8F3] transition-colors duration-150 hover:bg-[#B05A36]"
-                >
-                  <span>Read case study</span>
-                  <ArrowUpRight strokeWidth={1.5} className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        {/* Spread 05 & 06 — Asymmetric 5 / 7 Pair */}
-        <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          <article className="flex flex-col justify-between rounded-[14px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-6 sm:p-8 lg:col-span-5">
-            <div>
-              <div className="flex items-center justify-between border-b border-[#242522]/[0.08] pb-3 font-mono text-[12px] text-[#74766E]">
-                <span>Case 05 &middot; {doxify.category}</span>
-                <span>{doxify.mark}</span>
-              </div>
-              <h3 className="mt-5 font-display text-2xl font-medium tracking-[-0.02em] text-[#242522] sm:text-3xl">
-                <Link
-                  to="/work/$id"
-                  params={{ id: doxify.id }}
-                  className="transition-colors duration-150 hover:text-[#C66B45]"
-                >
-                  {doxify.name}
-                </Link>
-              </h3>
-              <p className="mt-2.5 text-sm leading-7 text-[#52544E]">{doxify.tagline}</p>
-            </div>
-
-            <div className="mt-6 space-y-4">
-              <ProjectMockup project={doxify} compact />
-              <Link
-                to="/work/$id"
-                params={{ id: doxify.id }}
-                className="group inline-flex items-center gap-2 text-sm font-medium text-[#172B25] hover:text-[#C66B45]"
-              >
-                <span>View case study</span>
-                <ArrowUpRight
-                  strokeWidth={1.5}
-                  className="h-4 w-4 text-[#74766E] group-hover:text-[#C66B45]"
-                />
-              </Link>
-            </div>
-          </article>
-
-          <article className="flex flex-col justify-between rounded-[14px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-6 sm:p-8 lg:col-span-7">
-            <div>
-              <div className="flex items-center justify-between border-b border-[#242522]/[0.08] pb-3 font-mono text-[12px] text-[#74766E]">
-                <span>Case 06 &middot; {fakepe.category}</span>
-                <span>{fakepe.mark}</span>
-              </div>
-              <h3 className="mt-5 font-display text-2xl font-medium tracking-[-0.02em] text-[#242522] sm:text-3xl">
-                <Link
-                  to="/work/$id"
-                  params={{ id: fakepe.id }}
-                  className="transition-colors duration-150 hover:text-[#C66B45]"
-                >
-                  {fakepe.name}
-                </Link>
-              </h3>
-              <p className="mt-2.5 text-sm leading-7 text-[#52544E]">{fakepe.description}</p>
-            </div>
-
-            <div className="mt-6 space-y-4">
-              <ProjectMockup project={fakepe} compact />
-              <Link
-                to="/work/$id"
-                params={{ id: fakepe.id }}
-                className="group inline-flex items-center gap-2 text-sm font-medium text-[#172B25] hover:text-[#C66B45]"
-              >
-                <span>View case study</span>
-                <ArrowUpRight
-                  strokeWidth={1.5}
-                  className="h-4 w-4 text-[#74766E] group-hover:text-[#C66B45]"
-                />
-              </Link>
-            </div>
-          </article>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Section 03 — Capabilities & Engagement Models (Deep Forest Green)          */
+/* Section 02 — Capabilities & Engagement Models (Deep Forest Green)          */
 /* -------------------------------------------------------------------------- */
 
 function CapabilitiesSection() {
@@ -434,7 +150,7 @@ function CapabilitiesSection() {
     >
       <Container>
         <SectionIntro
-          index="02"
+          index="01"
           tone="dark"
           eyebrow="Capabilities & disciplines"
           titleText="Nine core disciplines, one studio"
@@ -599,74 +315,7 @@ function CapabilitiesSection() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Section 04 — About Velnix                                                  */
-/* -------------------------------------------------------------------------- */
-
-function AboutSection() {
-  return (
-    <section className="border-b border-[#242522]/[0.08] bg-[#F3F0E8] py-20 md:py-28">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-          <div>
-            <Eyebrow index="03">About Velnix</Eyebrow>
-            <h2 className="mt-4 font-display text-[clamp(2rem,4.2vw,3.25rem)] font-medium leading-[1.06] tracking-[-0.03em] text-[#242522]">
-              A focused engineering studio built around software that endures
-            </h2>
-
-            <p className="mt-6 max-w-xl text-base leading-7 text-[#52544E]">
-              Founded on{" "}
-              <strong className="font-medium text-[#242522]">{COMPANY_INFO.founded}</strong>,{" "}
-              {COMPANY_INFO.legalName} bridges business thinking, architectural clarity, and
-              hands-on delivery. Guided by our mission to build scalable IT solutions for tomorrow,
-              our four founders stay directly engaged across strategy, design, mobile, systems, and
-              applied AI.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                to="/about"
-                className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-[#172B25] px-5 text-sm font-medium text-[#F3F0E8] transition-colors duration-150 hover:bg-[#C66B45]"
-              >
-                <span>Read our story</span>
-                <ArrowUpRight strokeWidth={1.5} className="h-4 w-4" />
-              </Link>
-              <span className="font-mono text-[12px] tabular-nums text-[#74766E]">
-                3 clients served &middot; Australia &amp; India
-              </span>
-            </div>
-          </div>
-
-          <div className="overflow-hidden rounded-[14px] border border-[#242522]/[0.08] bg-[#FAF8F3]">
-            <div className="flex items-center justify-between border-b border-[#242522]/[0.08] bg-[#EAE5D9] px-6 py-3.5 font-mono text-[12px] text-[#242522]">
-              <span>Founding principals</span>
-              <span className="tabular-nums text-[#C66B45]">04</span>
-            </div>
-            <div className="grid divide-y divide-[#242522]/[0.08] sm:grid-cols-2 sm:divide-x">
-              {FOUNDERS.map((founder, idx) => (
-                <div key={founder.name} className="flex items-center gap-4 p-6">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[8px] bg-[#172B25] font-display text-lg font-medium text-[#F3F0E8]">
-                    {founder.mark}
-                  </div>
-                  <div>
-                    <p className="font-mono text-[12px] tabular-nums text-[#74766E]">
-                      0{idx + 1} &middot; {founder.role}
-                    </p>
-                    <h3 className="mt-0.5 font-display text-lg font-medium text-[#242522]">
-                      {founder.name}
-                    </h3>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Section 05 — Process / How We Work                                         */
+/* Section 03 — Process / How We Work                                         */
 /* -------------------------------------------------------------------------- */
 
 function ProcessSection() {
@@ -674,22 +323,10 @@ function ProcessSection() {
     <section id="process" className="border-b border-[#242522]/[0.08] bg-[#EAE5D9] py-20 md:py-28">
       <Container>
         <SectionIntro
-          index="04"
+          index="02"
           eyebrow="How we work"
           titleText="From first discovery to production stability"
           body="Five structured phases eliminate black-box ambiguity and keep working software in your hands every week."
-          action={
-            <Link
-              to="/process"
-              className="group inline-flex items-center gap-2 text-sm font-medium text-[#172B25] hover:text-[#C66B45]"
-            >
-              <span>Inspect detailed process stages</span>
-              <ArrowUpRight
-                strokeWidth={1.5}
-                className="h-4 w-4 text-[#74766E] group-hover:text-[#C66B45]"
-              />
-            </Link>
-          }
         />
 
         <div className="divide-y divide-[#242522]/[0.08] overflow-hidden rounded-[14px] border border-[#242522]/[0.08] bg-[#FAF8F3]">
@@ -734,23 +371,16 @@ function ProcessSection() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Section 06 — Why Velnix & Technology Ecosystem                             */
+/* Section 04 — Why Velnix                                                    */
 /* -------------------------------------------------------------------------- */
 
 function WhyVelnixSection() {
-  const [selectedLayer, setSelectedLayer] = useState<string>("all");
-
-  const visibleGroups =
-    selectedLayer === "all"
-      ? TECH_ECOSYSTEM
-      : TECH_ECOSYSTEM.filter((group) => group.id === selectedLayer);
-
   return (
     <section className="border-b border-[#242522]/[0.08] bg-[#F3F0E8] py-20 md:py-28">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
           <div className="lg:sticky lg:top-24">
-            <Eyebrow index="05">Why Velnix</Eyebrow>
+            <Eyebrow index="03">Why Velnix</Eyebrow>
             <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.06] tracking-[-0.025em] text-[#242522]">
               Great products need more than great code
             </h2>
@@ -786,83 +416,13 @@ function WhyVelnixSection() {
             ))}
           </div>
         </div>
-
-        {/* Verified Stack Filterable Ledger */}
-        <div className="mt-20 border-t border-[#242522]/[0.08] pt-16">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <Eyebrow>Verified stack</Eyebrow>
-              <h3 className="mt-3 font-display text-3xl font-medium tracking-[-0.02em] text-[#242522]">
-                Tools chosen for longevity, not novelty
-              </h3>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => setSelectedLayer("all")}
-                className={`cursor-pointer rounded-[8px] border px-3.5 py-2 font-mono text-[12px] transition-colors duration-150 ${
-                  selectedLayer === "all"
-                    ? "border-[#172B25] bg-[#172B25] text-[#F3F0E8]"
-                    : "border-[#242522]/[0.12] bg-[#FAF8F3] text-[#52544E] hover:border-[#C66B45] hover:text-[#242522]"
-                }`}
-              >
-                All layers
-              </button>
-              {TECH_ECOSYSTEM.map((group) => (
-                <button
-                  key={group.id}
-                  type="button"
-                  onClick={() => setSelectedLayer(group.id)}
-                  className={`cursor-pointer rounded-[8px] border px-3.5 py-2 font-mono text-[12px] transition-colors duration-150 ${
-                    selectedLayer === group.id
-                      ? "border-[#172B25] bg-[#172B25] text-[#F3F0E8]"
-                      : "border-[#242522]/[0.12] bg-[#FAF8F3] text-[#52544E] hover:border-[#C66B45] hover:text-[#242522]"
-                  }`}
-                >
-                  {group.layer}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {visibleGroups.map((group) => (
-              <div
-                key={group.id}
-                className="rounded-[14px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-6"
-              >
-                <div className="flex items-center justify-between border-b border-[#242522]/[0.08] pb-3.5">
-                  <h4 className="font-display text-xl font-medium text-[#242522]">{group.layer}</h4>
-                  <span className="font-mono text-[12px] tabular-nums text-[#C66B45]">
-                    {group.items.length} tools
-                  </span>
-                </div>
-                <p className="mt-3 text-sm leading-6 text-[#52544E]">{group.description}</p>
-                <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
-                  {group.items.map((tech) => (
-                    <div
-                      key={tech.name}
-                      className="rounded-[8px] border border-[#242522]/[0.08] bg-[#F3F0E8] p-3"
-                    >
-                      <p className="font-display text-sm font-medium text-[#242522]">{tech.name}</p>
-                      <p className="mt-1 font-mono text-[11px] text-[#74766E]">
-                        In: {tech.usedIn.join(", ")}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
       </Container>
     </section>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* Section 07 — Insights & FAQ                                                */
+/* Section 05 — Insights & FAQ                                                */
 /* -------------------------------------------------------------------------- */
 
 function InsightsAndFaqSection() {
@@ -872,7 +432,7 @@ function InsightsAndFaqSection() {
     <section className="bg-[#FAF8F3] py-20 md:py-28">
       <Container>
         <SectionIntro
-          index="06"
+          index="04"
           eyebrow="Insights & perspectives"
           titleText="Field notes from building production software"
           body="Practical engineering notes on AI reliability, MVP scoping, architecture choices, and technical leadership."
@@ -929,7 +489,7 @@ function InsightsAndFaqSection() {
         {/* Common Questions */}
         <div className="mt-20 grid gap-12 lg:grid-cols-[0.75fr_1.25fr]">
           <div>
-            <Eyebrow index="07">Questions</Eyebrow>
+            <Eyebrow index="05">Questions</Eyebrow>
             <h2 className="mt-4 font-display text-3xl font-medium tracking-[-0.025em] text-[#242522] md:text-4xl">
               Direct answers
             </h2>
