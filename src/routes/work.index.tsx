@@ -10,11 +10,11 @@ import { CASE_STUDIES } from "@/lib/velnix-data";
 export const Route = createFileRoute("/work/")({
   head: () => ({
     meta: [
-      { title: "Work & portfolio | Velnix" },
+      { title: "Work & portfolio | The Velnix" },
       {
         name: "description",
         content:
-          "Explore products engineered by Velnix across AI developer tools, infrastructure databases, mobile SMB workspaces, documentation engines, and fintech sandboxes.",
+          "Explore projects delivered and in progress at The Velnix across AI voice ordering, custom web and mobile platforms, and social media design.",
       },
     ],
   }),
@@ -23,10 +23,9 @@ export const Route = createFileRoute("/work/")({
 
 const filters = [
   { id: "all", label: "All projects" },
-  { id: "ai-dev", label: "AI & dev tools" },
-  { id: "mobile", label: "Mobile" },
-  { id: "infra", label: "Infrastructure" },
-  { id: "fintech", label: "Fintech" },
+  { id: "ai-web", label: "AI & Web Apps" },
+  { id: "design", label: "Social & Design" },
+  { id: "web-mobile", label: "Web & Mobile" },
 ] as const;
 
 function WorkPage() {
@@ -45,13 +44,13 @@ function WorkPage() {
       <section className="border-b border-[#242522]/[0.08] bg-[#F3F0E8] pt-32 pb-16 md:pt-36 md:pb-24">
         <Container>
           <div className="max-w-4xl">
-            <Eyebrow index="Portfolio">Selected product work</Eyebrow>
+            <Eyebrow index="Portfolio">Selected work</Eyebrow>
             <h1 className="mt-4 font-display text-[clamp(2.5rem,5.8vw,4.75rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#242522]">
-              Systems engineered for real production demands
+              Connected software, AI integrations, and digital creatives
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-[#52544E] sm:text-lg">
-              A detailed archive of the technical challenges, architectural choices, and digital
-              products built across AI tooling, infrastructure, mobile, and fintech.
+              Projects delivered and currently in development at The Velnix—spanning AI voice
+              ordering operations, social media event design, and web and mobile platforms.
             </p>
           </div>
         </Container>
@@ -81,18 +80,21 @@ function WorkPage() {
               })}
             </div>
             <span className="font-mono text-[12px] tabular-nums text-[#74766E]">
-              Showing {filteredCases.length} of {CASE_STUDIES.length} case studies
+              Showing {filteredCases.length} of {CASE_STUDIES.length} projects
             </span>
           </div>
         </Container>
       </section>
 
-      {/* Case Studies List */}
+      {/* Projects List */}
       <section className="py-16 md:py-24">
         <Container>
           <div className="space-y-8">
             {filteredCases.map((project, index) => {
               const reverse = index % 2 === 1;
+              const showSeparateSubtitle =
+                project.subtitle && project.subtitle !== project.cardDescription;
+
               return (
                 <article
                   key={project.id}
@@ -110,9 +112,17 @@ function WorkPage() {
                     <div className="space-y-6">
                       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#242522]/[0.08] pb-3.5 font-mono text-[12px]">
                         <span className="tabular-nums text-[#C66B45]">
-                          Case 0{index + 1} &middot; {project.category}
+                          Project {project.mark} &middot; {project.category}
                         </span>
-                        <span className="text-[#74766E]">{project.mark}</span>
+                        <span
+                          className={`rounded-[4px] px-2.5 py-0.5 text-[11px] font-medium ${
+                            project.status === "Ongoing"
+                              ? "bg-[#C66B45]/[0.14] text-[#C66B45]"
+                              : "bg-[#172B25] text-[#F3F0E8]"
+                          }`}
+                        >
+                          {project.status}
+                        </span>
                       </div>
 
                       <div>
@@ -125,38 +135,25 @@ function WorkPage() {
                             {project.name}
                           </Link>
                         </h2>
-                        <p className="mt-2 text-base font-medium text-[#172B25]">
-                          {project.tagline}
-                        </p>
+                        {showSeparateSubtitle && (
+                          <p className="mt-2 text-base font-medium text-[#172B25]">
+                            {project.subtitle}
+                          </p>
+                        )}
                         <p className="mt-3 text-sm leading-7 text-[#52544E]">
-                          {project.description}
+                          {project.cardDescription}
                         </p>
-                      </div>
-
-                      <div className="grid gap-5 border-t border-[#242522]/[0.08] pt-5 sm:grid-cols-2">
-                        <div>
-                          <p className="font-mono text-[12px] text-[#172B25]">The challenge</p>
-                          <p className="mt-2 text-xs leading-6 text-[#52544E]">
-                            {project.challenge}
-                          </p>
-                        </div>
-                        <div>
-                          <p className="font-mono text-[12px] text-[#C66B45]">Architecture</p>
-                          <p className="mt-2 text-xs leading-6 text-[#52544E]">
-                            {project.solution}
-                          </p>
-                        </div>
                       </div>
 
                       <div className="border-t border-[#242522]/[0.08] pt-5">
                         <p className="mb-3 font-mono text-[12px] text-[#74766E]">
-                          Delivered modules
+                          {project.deliverablesHeading}
                         </p>
                         <div className="grid gap-2 sm:grid-cols-2">
-                          {project.shipped.map((item) => (
+                          {project.delivered.map((item) => (
                             <div
                               key={item}
-                              className="flex items-start gap-2 text-xs text-[#242522]"
+                              className="flex items-start gap-2 text-xs leading-relaxed text-[#242522]"
                             >
                               <Check
                                 strokeWidth={1.5}
@@ -170,9 +167,9 @@ function WorkPage() {
 
                       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#242522]/[0.08] pt-5">
                         <div className="flex flex-wrap gap-1.5">
-                          {project.tech.map((t) => (
-                            <span key={t} className="velnix-keycap">
-                              {t}
+                          {project.cardTags.map((tag) => (
+                            <span key={tag} className="velnix-keycap">
+                              {tag}
                             </span>
                           ))}
                         </div>
@@ -182,7 +179,7 @@ function WorkPage() {
                           params={{ id: project.id }}
                           className="inline-flex h-10 items-center gap-2 rounded-[8px] bg-[#172B25] px-4 text-xs font-medium text-[#F3F0E8] transition-colors duration-150 hover:bg-[#C66B45]"
                         >
-                          <span>View case study</span>
+                          <span>{project.ctaLabel}</span>
                           <ArrowUpRight strokeWidth={1.5} className="h-3.5 w-3.5" />
                         </Link>
                       </div>

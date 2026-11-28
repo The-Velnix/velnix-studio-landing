@@ -8,11 +8,13 @@ export function FinalCtaSection({
   eyebrow = "Next chapter",
   title = "Have something ambitious in mind?",
   subtitle = "Let's turn your next big idea into something real",
+  description = "Share what you have in mind—whether a zero-to-one product build, an applied AI pipeline, or an existing system ready for focused engineering.",
   ctaLabel = "Start a project",
 }: {
   eyebrow?: string;
   title?: string;
   subtitle?: string;
+  description?: string;
   ctaLabel?: string;
 }) {
   return (
@@ -27,11 +29,12 @@ export function FinalCtaSection({
               {title}
             </h2>
 
-            <p className="mt-3 font-accent text-2xl text-[#C66B45] sm:text-3xl">{subtitle}</p>
+            {subtitle && (
+              <p className="mt-3 font-accent text-2xl text-[#C66B45] sm:text-3xl">{subtitle}</p>
+            )}
 
             <p className="mt-5 max-w-xl text-sm leading-7 text-[#B4B8A3] sm:text-base">
-              Share what you have in mind—whether a zero-to-one product build, an applied AI
-              pipeline, or an existing system ready for focused engineering.
+              {description}
             </p>
           </div>
 

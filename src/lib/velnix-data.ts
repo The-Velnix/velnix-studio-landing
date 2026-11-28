@@ -20,21 +20,57 @@ export interface EngagementModel {
   includes: string[];
 }
 
+export interface CaseStudyFeature {
+  feature: string;
+  whatItDoes: string;
+  howItHelps: string;
+}
+
+export interface CaseStudyHighlight {
+  title: string;
+  description: string;
+}
+
+export interface CaseStudyTechArea {
+  area: string;
+  technologies: string[];
+}
+
 export interface CaseStudy {
   id: string;
   name: string;
+  subtitle: string;
+  status: "Completed" | "Ongoing";
   category: string;
-  filterGroup: "ai-dev" | "mobile" | "infra" | "fintech";
-  tagline: string;
-  description: string;
-  challenge: string;
-  solution: string;
-  shipped: string[];
+  industry: string;
+  projectType: string;
+  services: string;
+  builtBy: string;
+  filterGroup: "ai-web" | "design" | "web-mobile";
+  cardDescription: string;
+  cardTags: string[];
+  ctaLabel: string;
+  seoTitle: string;
+  seoDescription: string;
+  overview: string[];
+  challenge?: string[];
+  solutionFeatures?: CaseStudyFeature[];
+  standoutPoints?: CaseStudyHighlight[];
+  deliverablesHeading: string;
+  delivered: string[];
+  outcomeHeading: string;
+  outcome: string;
   tech: string[];
+  techAreas?: CaseStudyTechArea[];
   mark: string;
   accent: string;
-  mockupType: "codedog" | "veddb" | "biznest" | "inboxfm" | "doxify" | "fakepe";
+  mockupType: "restaurant-ai" | "temple-creatives" | "business-discovery";
   specs: Array<{ label: string; value: string }>;
+  closingCta?: {
+    title: string;
+    description: string;
+    buttonLabel: string;
+  };
 }
 
 export interface OperatingPrinciple {
@@ -71,6 +107,7 @@ export interface TechGroup {
 
 export interface ClientTrackProject {
   id: string;
+  slug: string;
   name: string;
   location: string;
   status: "Completed" | "Ongoing";
@@ -158,7 +195,7 @@ export const CAPABILITIES: Capability[] = [
     ],
     labels: ["React", "Next.js", "TypeScript", "TailwindCSS", "Vite"],
     accent: "#C66B45",
-    relatedProjects: ["codedog", "inboxfm", "doxify"],
+    relatedProjects: ["ai-restaurant-ordering-platform", "business-discovery-networking-platform"],
   },
   {
     id: "02",
@@ -176,7 +213,7 @@ export const CAPABILITIES: Capability[] = [
     ],
     labels: ["Flutter", "Dart", "Firebase", "Stripe API", "Offline-First"],
     accent: "#172B25",
-    relatedProjects: ["biznest"],
+    relatedProjects: ["business-discovery-networking-platform"],
   },
   {
     id: "03",
@@ -194,7 +231,11 @@ export const CAPABILITIES: Capability[] = [
     ],
     labels: ["Figma", "Design Systems", "Interaction Design", "Developer UX", "Brand UI"],
     accent: "#C66B45",
-    relatedProjects: ["codedog", "veddb", "inboxfm"],
+    relatedProjects: [
+      "ai-restaurant-ordering-platform",
+      "instagram-post-invitation-design",
+      "business-discovery-networking-platform",
+    ],
   },
   {
     id: "04",
@@ -212,7 +253,7 @@ export const CAPABILITIES: Capability[] = [
     ],
     labels: ["Go", "Python", "Node.js", "PostgreSQL", "gRPC"],
     accent: "#242522",
-    relatedProjects: ["veddb", "fakepe"],
+    relatedProjects: ["ai-restaurant-ordering-platform", "business-discovery-networking-platform"],
   },
   {
     id: "05",
@@ -230,7 +271,7 @@ export const CAPABILITIES: Capability[] = [
     ],
     labels: ["OpenAI API", "LangChain", "Pinecone Vector DB", "Transformers.js", "Voice AI"],
     accent: "#C66B45",
-    relatedProjects: ["codedog", "inboxfm", "doxify"],
+    relatedProjects: ["ai-restaurant-ordering-platform"],
   },
   {
     id: "06",
@@ -248,7 +289,7 @@ export const CAPABILITIES: Capability[] = [
     ],
     labels: ["Slack Bolt SDK", "Stripe Webhooks", "GitHub Actions", "Background Workers"],
     accent: "#172B25",
-    relatedProjects: ["biznest", "doxify", "codedog"],
+    relatedProjects: ["ai-restaurant-ordering-platform"],
   },
   {
     id: "07",
@@ -266,7 +307,7 @@ export const CAPABILITIES: Capability[] = [
     ],
     labels: ["MVP Strategy", "Scope Definition", "Weekly Demos", "Production Handover"],
     accent: "#C66B45",
-    relatedProjects: ["biznest", "codedog", "fakepe"],
+    relatedProjects: ["ai-restaurant-ordering-platform", "business-discovery-networking-platform"],
   },
   {
     id: "08",
@@ -284,7 +325,7 @@ export const CAPABILITIES: Capability[] = [
     ],
     labels: ["Docker", "Redis", "FastAPI", "WebSockets", "eBPF Profiling"],
     accent: "#242522",
-    relatedProjects: ["veddb", "fakepe"],
+    relatedProjects: ["ai-restaurant-ordering-platform", "business-discovery-networking-platform"],
   },
   {
     id: "09",
@@ -307,7 +348,7 @@ export const CAPABILITIES: Capability[] = [
       "Technical Direction",
     ],
     accent: "#172B25",
-    relatedProjects: ["biznest", "doxify"],
+    relatedProjects: ["ai-restaurant-ordering-platform", "business-discovery-networking-platform"],
   },
 ];
 
@@ -381,172 +422,259 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: "codedog",
-    name: "CodeDog",
-    category: "AI / Developer tools",
-    filterGroup: "ai-dev",
-    tagline: "AI-assisted security reviews directly in developer pull requests",
-    description:
-      "CodeDog bridges the gap between complex static analysis and active developer workflows. By running automated scans on incoming Git diffs and explaining vulnerabilities in plain language, it turns security checks from an engineering bottleneck into a collaborative step.",
-    challenge:
-      "Traditional security scanners output hundreds of false positives, which developers routinely ignore. Generating static reports outside of GitHub or GitLab workflows means vulnerability remediation is delayed until just before shipping, causing major design delays.",
-    solution:
-      "We designed and built a secure, real-time LLM-powered review pipeline. Instead of bulk reports, CodeDog acts as a junior reviewer on PRs—analyzing the delta of the code, identifying actual vulnerability paths, and providing direct, copy-pasteable diff corrections in comments.",
-    shipped: [
-      "Real-time secure LLM parsing engine",
-      "GitHub Actions & GitLab webhook receivers",
-      "PR comment synchronization pipeline",
-      "Interactive vulnerabilities status dashboard",
+    id: "ai-restaurant-ordering-platform",
+    name: "AI Restaurant Ordering & Operations Platform",
+    subtitle: "From phone call to kitchen workflow, connected in one platform.",
+    status: "Completed",
+    category: "Custom Web Application & AI Integration",
+    industry: "Restaurants & Hospitality",
+    projectType: "Custom Web Application & AI Integration",
+    services: "Full Stack Development, AI Voice Integration, API Development, Workflow Automation",
+    builtBy: "The Velnix",
+    filterGroup: "ai-web",
+    cardDescription:
+      "A custom restaurant platform connecting AI phone ordering with live order management, kitchen workflows, menu controls, customer records, and sales reporting.",
+    cardTags: ["AI Voice", "Restaurant Technology", "Web Application", "Automation"],
+    ctaLabel: "View Project",
+    seoTitle: "AI Restaurant Ordering Platform | The Velnix",
+    seoDescription:
+      "Explore The Velnix’s restaurant platform connecting AI phone ordering, live order management, kitchen workflows, customer records, and sales reporting.",
+    overview: [
+      "The Velnix developed a restaurant ordering and operations platform that connects an AI voice assistant with a central staff dashboard.",
+      "Customers can place orders over the phone while the assistant checks menu options, collects item choices, builds a cart, and submits the order to the restaurant’s backend. Staff can then manage incoming orders, coordinate kitchen preparation, update availability, and review customer and sales information.",
+      "By bringing these workflows together, the platform helps restaurant teams spend less time transferring information between phone conversations and operational tools.",
     ],
-    tech: ["React", "TypeScript", "Python", "FastAPI", "OpenAI API", "Docker"],
-    mark: "CD",
+    challenge: [
+      "During busy service periods, restaurant teams need to answer calls while preparing food and serving customers. Taking orders manually can interrupt kitchen work and create opportunities for missed details or inconsistent handoffs.",
+      "The project addressed the need for a connected workflow that captures phone orders and gives staff a clear view of what needs to happen next.",
+    ],
+    solutionFeatures: [
+      {
+        feature: "AI phone ordering",
+        whatItDoes:
+          "Integrates an ElevenLabs voice agent with menu search, cart management, and order submission",
+        howItHelps: "Reduces the manual work involved in taking routine phone orders",
+      },
+      {
+        feature: "Menu choices and customisations",
+        whatItDoes: "Supports modifiers, quantities, item availability, and kitchen notes",
+        howItHelps: "Helps capture more complete order details",
+      },
+      {
+        feature: "Live order management",
+        whatItDoes: "Gives staff a central view of orders and status changes",
+        howItHelps: "Makes incoming work easier to follow",
+      },
+      {
+        feature: "Kitchen workflow",
+        whatItDoes: "Supports preparation, ready, and completion actions",
+        howItHelps: "Helps staff coordinate the order handoff",
+      },
+      {
+        feature: "Menu management",
+        whatItDoes: "Manages categories, items, prices, and modifiers",
+        howItHelps: "Keeps ordering information under restaurant control",
+      },
+      {
+        feature: "Customer records",
+        whatItDoes: "Stores customer profiles and order history",
+        howItHelps: "Gives staff context for returning customers",
+      },
+      {
+        feature: "Loyalty functionality",
+        whatItDoes: "Supports loyalty accounts, transaction history, and point redemption",
+        howItHelps: "Provides tools for a repeat customer programme",
+      },
+      {
+        feature: "Sales reporting",
+        whatItDoes: "Provides sales summaries, revenue trends, and downloadable daily reports",
+        howItHelps: "Helps owners review trading performance",
+      },
+      {
+        feature: "Order tracking",
+        whatItDoes: "Provides customer order status lookup",
+        howItHelps: "Gives customers visibility into progress",
+      },
+      {
+        feature: "Restaurant settings",
+        whatItDoes: "Centralises operational configuration",
+        howItHelps: "Makes routine adjustments easier to manage",
+      },
+    ],
+    standoutPoints: [
+      {
+        title: "Connected voice and staff workflows",
+        description:
+          "The AI assistant and staff dashboard use the same backend, keeping orders and menu information connected.",
+      },
+      {
+        title: "Built around restaurant operations",
+        description:
+          "Menu customisations, kitchen notes, preparation stages, and customer history support the details involved in everyday takeaway service.",
+      },
+      {
+        title: "Operational visibility",
+        description:
+          "Order management and sales reporting give staff and owners a clearer view of daily activity.",
+      },
+    ],
+    deliverablesHeading: "Services delivered",
+    delivered: [
+      "Full Stack Development",
+      "AI Voice Integration",
+      "API Development",
+      "Workflow Automation",
+    ],
+    outcomeHeading: "Outcome",
+    outcome:
+      "The project brings AI assisted phone ordering and restaurant operations into one connected platform. It gives staff a central place to manage orders, menus, customers, and reporting, with fewer manual handoffs between taking an order and preparing it.",
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "NestJS",
+      "PostgreSQL",
+      "Prisma",
+      "ElevenLabs",
+      "MCP",
+      "Socket.IO",
+      "Redis",
+      "BullMQ",
+      "Turborepo",
+      "Docker",
+    ],
+    techAreas: [
+      { area: "Frontend", technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"] },
+      { area: "Backend", technologies: ["NestJS", "TypeScript"] },
+      { area: "Database", technologies: ["PostgreSQL", "Prisma"] },
+      { area: "AI voice", technologies: ["ElevenLabs Conversational AI"] },
+      { area: "AI tool integration", technologies: ["Model Context Protocol (MCP)"] },
+      { area: "Live updates", technologies: ["Socket.IO"] },
+      { area: "Background processing", technologies: ["Redis", "BullMQ"] },
+      { area: "Build and containers", technologies: ["Turborepo", "pnpm", "Docker"] },
+    ],
+    mark: "01",
     accent: "#C66B45",
-    mockupType: "codedog",
+    mockupType: "restaurant-ai",
     specs: [
-      { label: "Domain", value: "AI / DevSecOps" },
-      { label: "Primary Runtime", value: "Python / FastAPI" },
-      { label: "Integration", value: "GitHub & GitLab PRs" },
+      { label: "Industry", value: "Restaurants & Hospitality" },
+      { label: "Project type", value: "Custom Web Application & AI Integration" },
+      { label: "Built by", value: "The Velnix" },
     ],
+    closingCta: {
+      title: "Build software around the way your business works.",
+      description:
+        "From AI integrations to custom operations dashboards, The Velnix helps turn everyday workflows into connected digital tools.",
+      buttonLabel: "Discuss Your Project",
+    },
   },
   {
-    id: "veddb",
-    name: "VedDB",
-    category: "Infrastructure",
-    filterGroup: "infra",
-    tagline: "High-performance key-value database designed for operational clarity",
-    description:
-      "VedDB is a lightweight in-memory key-value database written in Go. Built for speed, its core design focuses on visibility, exposing database hit rates, command flows, and memory usage through a real-time terminal interface and reactive web dashboard.",
-    challenge:
-      "In-memory stores operate as black boxes. When memory spikes occur or key distribution grows lopsided, developers have to parse system logs or run heavy diagnostic tools in production, which risks causing downtime.",
-    solution:
-      "We engineered an ultra-fast key-value core in Go. We embedded low-overhead metrics tracking directly into the command parser and exposed it via WebSockets. We then built a real-time command dashboard showing distribution stats, active keys, and live profiling logs.",
-    shipped: [
-      "Low-latency Go key-value core",
-      "High-frequency WebSocket instrumentation API",
-      "eBPF-driven memory profiling metrics",
-      "Real-time diagnostic web interface",
+    id: "instagram-post-invitation-design",
+    name: "Instagram Post & Invitation Design",
+    subtitle:
+      "Instagram posts and digital invitations designed to share temple celebrations and invite devotees to visit on special religious occasions.",
+    status: "Completed",
+    category: "Social Media Design · Event Creatives",
+    industry: "Community & Cultural",
+    projectType: "Social Media Design & Event Creatives",
+    services: "Social Media Design, Event Creatives, Digital Invitations",
+    builtBy: "The Velnix",
+    filterGroup: "design",
+    cardDescription:
+      "Instagram posts and digital invitations designed to share temple celebrations and invite devotees to visit on special religious occasions.",
+    cardTags: ["Social Media Design", "Event Creatives", "Instagram Posts", "Digital Invitations"],
+    ctaLabel: "View Designs",
+    seoTitle: "Instagram Post & Invitation Design | The Velnix",
+    seoDescription:
+      "Instagram posts and digital invitations designed by The Velnix to share temple celebrations and invite devotees to visit on special religious occasions.",
+    overview: [
+      "The Velnix created Instagram content, including invitation posts for special days and temple celebrations. The designs presented event information in a clear, visually appealing style that respected the temple’s spiritual identity.",
     ],
-    tech: ["Go", "React", "TailwindCSS", "WebSockets", "gRPC", "eBPF Profiling"],
-    mark: "VD",
+    deliverablesHeading: "What we delivered",
+    delivered: [
+      "Instagram post designs for the temple account.",
+      "Digital invitation creatives for special religious occasions.",
+      "Clear presentation of visit dates, timings, and venue details, where provided.",
+    ],
+    outcomeHeading: "How it helps",
+    outcome:
+      "These creatives help the temple communicate upcoming occasions, keep devotees informed, and provide invitations that can be shared with family and the wider community.",
+    tech: ["Instagram Creatives", "Digital Invitations", "Event Typography", "Visual Identity"],
+    mark: "02",
     accent: "#172B25",
-    mockupType: "veddb",
+    mockupType: "temple-creatives",
     specs: [
-      { label: "Domain", value: "Infrastructure" },
-      { label: "Core Language", value: "Go + eBPF" },
-      { label: "Telemetry", value: "WebSocket & CLI" },
+      { label: "Category", value: "Social Media Design · Event Creatives" },
+      { label: "Format", value: "Instagram Posts & Digital Invitations" },
+      { label: "Built by", value: "The Velnix" },
     ],
+    closingCta: {
+      title: "Build software around the way your business works.",
+      description:
+        "From thoughtful brand creatives to full-stack digital products, The Velnix helps turn everyday communication and workflows into clear digital experiences.",
+      buttonLabel: "Discuss Your Project",
+    },
   },
   {
-    id: "biznest",
-    name: "BizNest",
-    category: "Mobile / SMB",
-    filterGroup: "mobile",
-    tagline: "Unified workspace app consolidating invoicing, chats, and scheduling",
-    description:
-      "BizNest brings operational coherence to small business owners. Rather than bouncing between three separate tools to send invoices, talk to customers, and schedule staff, BizNest merges all client actions into a single mobile application built on top of a centralized workspace.",
-    challenge:
-      "SMB owners waste hours manually syncing billing systems, calendar software, and direct chats. This fragmentation leads to delayed client updates, double-bookings, and overdue payments.",
-    solution:
-      "We designed and developed a cross-platform Flutter application integrated with a robust Node.js server. BizNest uses background Stripe workers to automatically create and reconcile invoices, send scheduling alerts, and sync direct messages in real time.",
-    shipped: [
-      "Cross-platform Flutter application",
-      "Automated Stripe invoice status reconciler",
-      "Twilio/Firebase scheduling push scheduler",
-      "Offline-first client data caching",
+    id: "business-discovery-networking-platform",
+    name: "Business Discovery & Networking Platform",
+    subtitle:
+      "An in-progress platform designed to help Indian businesses showcase products and services, connect with potential buyers, and build business relationships.",
+    status: "Ongoing",
+    category: "Web and mobile app development",
+    industry: "B2B and local business",
+    projectType: "Web & Mobile Application",
+    services:
+      "Product planning, web application development, mobile application development, backend/API development, and platform integration.",
+    builtBy: "The Velnix",
+    filterGroup: "web-mobile",
+    cardDescription:
+      "An ongoing web and mobile platform helping Indian businesses showcase their offerings and connect with potential buyers.",
+    cardTags: ["Ongoing", "Web & Mobile", "B2B & Local Business", "Next.js & Expo"],
+    ctaLabel: "View Project",
+    seoTitle: "Business Discovery & Networking Platform | The Velnix",
+    seoDescription:
+      "An ongoing web and mobile platform developed by The Velnix helping Indian businesses showcase their offerings and connect with potential buyers.",
+    overview: [
+      "The Velnix is developing a web and mobile platform where businesses can create profiles, publish product and service listings, and share updates. Buyers can discover businesses, browse listings, follow pages, and contact sellers through enquiries or direct messages.",
+      "The project is being developed in stages, with core platform features in progress and additional capabilities planned.",
     ],
-    tech: ["Flutter", "Dart", "Node.js", "PostgreSQL", "Stripe API", "Firebase"],
-    mark: "BN",
+    challenge: [
+      "Smaller businesses can find it difficult to present their offerings online and reach relevant buyers. This platform brings business profiles, product discovery, updates, and buyer–seller communication together in one place.",
+    ],
+    deliverablesHeading: "What the platform does",
+    delivered: [
+      "Gives businesses a page to present their company, products, and services.",
+      "Helps buyers find businesses and offerings through browsing and search.",
+      "Lets users follow businesses and interact with their updates.",
+      "Provides enquiries and direct messaging for buyer–seller conversations.",
+      "Supports web and mobile experiences through a shared backend.",
+    ],
+    outcomeHeading: "How it helps",
+    outcome:
+      "The platform is designed to help businesses build an online presence and make it easier for buyers to find relevant suppliers or services. Bringing discovery and communication together can simplify the process of finding a business and getting in touch.",
+    tech: ["Next.js", "React Native (Expo)", "Fastify", "TypeScript", "PostgreSQL", "Prisma"],
+    techAreas: [
+      { area: "Web application", technologies: ["Next.js", "TypeScript"] },
+      { area: "Mobile application", technologies: ["React Native with Expo", "TypeScript"] },
+      { area: "Backend & API", technologies: ["Fastify", "TypeScript"] },
+      { area: "Database", technologies: ["PostgreSQL", "Prisma"] },
+    ],
+    mark: "03",
     accent: "#C66B45",
-    mockupType: "biznest",
+    mockupType: "business-discovery",
     specs: [
-      { label: "Domain", value: "Mobile / SMB" },
-      { label: "Client App", value: "Flutter & Dart" },
-      { label: "Billing Engine", value: "Stripe Workers" },
+      { label: "Status", value: "Ongoing" },
+      { label: "Industry", value: "B2B and local business" },
+      { label: "Category", value: "Web and mobile app development" },
     ],
-  },
-  {
-    id: "inboxfm",
-    name: "InboxFM",
-    category: "AI / Productivity",
-    filterGroup: "ai-dev",
-    tagline: "AI-native email assistant designed for priority-driven workflows",
-    description:
-      "InboxFM uses local embedding models running directly in the browser to organize and summarize inbound emails. It prioritizes correspondence requiring actions and summarizes complex threads, saving professionals hours of inbox sorting every day.",
-    challenge:
-      "Modern email clients are cluttered with notifications, marketing materials, and long threads. Finding emails that actually need a reply is tedious and leads to delayed business decisions.",
-    solution:
-      "We created a local first email client. Integrating lightweight client-side transformers, InboxFM scans inbox deltas, highlights emails containing active questions or requests, and compiles thread updates in key bullet points.",
-    shipped: [
-      "Transformers.js local embeddings model integration",
-      "Thread summary pipeline",
-      "IMAP/SMTP socket synchronization service",
-      "Vim-inspired keyboard navigation layouts",
-    ],
-    tech: ["React / Vite", "TypeScript", "Transformers.js", "Redis", "Node.js IMAP", "PostgreSQL"],
-    mark: "IF",
-    accent: "#172B25",
-    mockupType: "inboxfm",
-    specs: [
-      { label: "Domain", value: "AI / Productivity" },
-      { label: "Inference", value: "Transformers.js Local" },
-      { label: "Sync Protocol", value: "IMAP / SMTP Sockets" },
-    ],
-  },
-  {
-    id: "doxify",
-    name: "Doxify",
-    category: "AI / Documentation",
-    filterGroup: "ai-dev",
-    tagline: "Outdated-page scanner and automated team QA assistant",
-    description:
-      "Doxify monitors your engineering wikis and Slack threads. By indexing code changes and detecting when document files fall out of sync with production code, it prevents document decay and automatically answers developer questions.",
-    challenge:
-      "Documentation starts clean but decays as code changes. Developers stop trusting search results and resort to asking colleagues in chat, repeating questions and distracting team members.",
-    solution:
-      "We engineered a wiki parser that monitors Git repository updates, runs difference scoring to identify stale documents, and handles vector search queries from a Discord/Slack bot to resolve questions automatically.",
-    shipped: [
-      "Wiki monitor webhooks & change parser",
-      "LangChain RAG vector lookup module",
-      "Slack Bolt SDK conversational chatbot",
-      "Stale document reporting dashboard",
-    ],
-    tech: ["Next.js", "Python", "LangChain", "Pinecone Vector DB", "Slack Bolt SDK", "PostgreSQL"],
-    mark: "DX",
-    accent: "#C66B45",
-    mockupType: "doxify",
-    specs: [
-      { label: "Domain", value: "AI / Documentation" },
-      { label: "Retrieval", value: "LangChain + Pinecone" },
-      { label: "Chat Surface", value: "Slack & Discord Bot" },
-    ],
-  },
-  {
-    id: "fakepe",
-    name: "FakePE",
-    category: "Fintech / Developer tools",
-    filterGroup: "fintech",
-    tagline: "API sandbox enabling developers to test edge-case payment flows",
-    description:
-      "FakePE simulates credit card processing behaviors and network events. It allows engineering teams to trigger bank declines, webhooks, and rate-limits programmatically to build bulletproof transaction loops.",
-    challenge:
-      "Production sandboxes are slow, rigid, and make testing error states hard. Simulating a transient network timeout or a specific card decline requires editing backend mock rules repeatedly.",
-    solution:
-      "We built a mocking gateway where developers specify desired HTTP error states via headers. We accompanied this with a visual console showing live logs, request bodies, and outgoing webhooks.",
-    shipped: [
-      "Custom error header-driven simulation API",
-      "WebSocket-based webhook dispatcher & retry logs",
-      "Interactive response console dashboard",
-      "API request trace explorer",
-    ],
-    tech: ["React", "TypeScript", "Go", "PostgreSQL", "Redis Webhooks", "Docker Compose"],
-    mark: "FP",
-    accent: "#172B25",
-    mockupType: "fakepe",
-    specs: [
-      { label: "Domain", value: "Fintech / Dev Tools" },
-      { label: "Gateway Core", value: "Go + Redis Webhooks" },
-      { label: "Testing Mode", value: "Header-Driven Errors" },
-    ],
+    closingCta: {
+      title: "Build software around the way your business works.",
+      description:
+        "From AI integrations to custom web and mobile platforms, The Velnix helps turn everyday workflows into connected digital tools.",
+      buttonLabel: "Discuss Your Project",
+    },
   },
 ];
 
@@ -690,52 +818,76 @@ export const TECH_ECOSYSTEM: TechGroup[] = [
   {
     id: "frontend",
     layer: "Frontend & Mobile",
-    description: "Responsive web interfaces, design systems, and cross-platform native-feel apps.",
+    description: "Responsive web interfaces, design systems, and cross-platform mobile apps.",
     items: [
-      { name: "React", usedIn: ["CodeDog", "VedDB", "InboxFM", "FakePE"] },
-      { name: "Next.js", usedIn: ["Doxify"] },
-      { name: "TypeScript", usedIn: ["CodeDog", "InboxFM", "FakePE"] },
-      { name: "Flutter & Dart", usedIn: ["BizNest"] },
-      { name: "TailwindCSS", usedIn: ["VedDB"] },
-      { name: "Vite", usedIn: ["InboxFM"] },
+      {
+        name: "Next.js",
+        usedIn: [
+          "AI Restaurant Ordering & Operations Platform",
+          "Business Discovery & Networking Platform",
+        ],
+      },
+      { name: "React", usedIn: ["AI Restaurant Ordering & Operations Platform"] },
+      { name: "React Native (Expo)", usedIn: ["Business Discovery & Networking Platform"] },
+      {
+        name: "TypeScript",
+        usedIn: [
+          "AI Restaurant Ordering & Operations Platform",
+          "Business Discovery & Networking Platform",
+        ],
+      },
+      { name: "Tailwind CSS", usedIn: ["AI Restaurant Ordering & Operations Platform"] },
     ],
   },
   {
     id: "ai",
-    layer: "AI, RAG & Intelligence",
-    description: "Grounded retrieval, code scanning pipelines, and browser-local embeddings.",
+    layer: "AI Voice & Tooling",
+    description: "Conversational voice ordering and structured backend tool integration.",
     items: [
-      { name: "OpenAI API", usedIn: ["CodeDog"] },
-      { name: "LangChain", usedIn: ["Doxify"] },
-      { name: "Transformers.js", usedIn: ["InboxFM"] },
-      { name: "Pinecone Vector DB", usedIn: ["Doxify"] },
-      { name: "Voice AI Agents", usedIn: ["Restaurant Voice Ordering Agent"] },
+      {
+        name: "ElevenLabs Conversational AI",
+        usedIn: ["AI Restaurant Ordering & Operations Platform"],
+      },
+      {
+        name: "Model Context Protocol (MCP)",
+        usedIn: ["AI Restaurant Ordering & Operations Platform"],
+      },
     ],
   },
   {
     id: "backend",
-    layer: "Backend & Systems",
-    description: "Low-latency APIs, real-time sockets, and high-throughput service cores.",
+    layer: "Backend & Live Systems",
+    description: "Modular APIs, real-time order synchronization, and shared web/mobile backends.",
     items: [
-      { name: "Go", usedIn: ["VedDB", "FakePE"] },
-      { name: "Python & FastAPI", usedIn: ["CodeDog", "Doxify"] },
-      { name: "Node.js", usedIn: ["BizNest", "InboxFM"] },
-      { name: "WebSockets", usedIn: ["VedDB", "FakePE"] },
-      { name: "gRPC", usedIn: ["VedDB"] },
+      { name: "NestJS", usedIn: ["AI Restaurant Ordering & Operations Platform"] },
+      { name: "Fastify", usedIn: ["Business Discovery & Networking Platform"] },
+      { name: "Socket.IO", usedIn: ["AI Restaurant Ordering & Operations Platform"] },
     ],
   },
   {
     id: "data-infra",
-    layer: "Data, Infra & Integrations",
-    description: "Persistent stores, observability instrumentation, containers, and platform APIs.",
+    layer: "Data, Queues & Containers",
+    description: "Relational persistence, background queues, monorepo builds, and containers.",
     items: [
-      { name: "PostgreSQL", usedIn: ["BizNest", "InboxFM", "Doxify", "FakePE"] },
-      { name: "Redis", usedIn: ["InboxFM", "FakePE"] },
-      { name: "Docker & Compose", usedIn: ["CodeDog", "FakePE"] },
-      { name: "eBPF Profiling", usedIn: ["VedDB"] },
-      { name: "Stripe API", usedIn: ["BizNest"] },
-      { name: "Firebase", usedIn: ["BizNest"] },
-      { name: "Slack Bolt SDK", usedIn: ["Doxify"] },
+      {
+        name: "PostgreSQL",
+        usedIn: [
+          "AI Restaurant Ordering & Operations Platform",
+          "Business Discovery & Networking Platform",
+        ],
+      },
+      {
+        name: "Prisma",
+        usedIn: [
+          "AI Restaurant Ordering & Operations Platform",
+          "Business Discovery & Networking Platform",
+        ],
+      },
+      { name: "Redis & BullMQ", usedIn: ["AI Restaurant Ordering & Operations Platform"] },
+      {
+        name: "Turborepo, pnpm & Docker",
+        usedIn: ["AI Restaurant Ordering & Operations Platform"],
+      },
     ],
   },
 ];
@@ -756,30 +908,33 @@ export const CLIENT_TRACK_RECORD: {
   projects: [
     {
       id: "01",
-      name: "Restaurant Voice Ordering Agent",
+      slug: "ai-restaurant-ordering-platform",
+      name: "AI Restaurant Ordering & Operations Platform",
       location: "Australia",
       status: "Completed",
       description:
-        "A voice-based solution designed to help restaurants handle customer orders through a conversational voice agent, reducing manual effort and improving the ordering experience.",
-      tag: "Voice AI & Automation",
+        "A custom restaurant platform connecting AI phone ordering with live order management, kitchen workflows, menu controls, customer records, and sales reporting.",
+      tag: "AI Voice · Web Application",
     },
     {
       id: "02",
-      name: "Instagram Post Design",
+      slug: "instagram-post-invitation-design",
+      name: "Instagram Post & Invitation Design",
       location: "India",
       status: "Completed",
       description:
-        "Creative social media post design work focused on creating visually engaging content for Instagram and maintaining a consistent brand presence.",
-      tag: "UI/UX & Brand Design",
+        "Instagram posts and digital invitations designed to share temple celebrations and invite devotees to visit on special religious occasions.",
+      tag: "Social Media Design",
     },
     {
       id: "03",
-      name: "E-commerce Mobile Application",
+      slug: "business-discovery-networking-platform",
+      name: "Business Discovery & Networking Platform",
       location: "India",
       status: "Ongoing",
       description:
-        "An ongoing mobile application project focused on creating an e-commerce experience for customers, including product discovery, shopping, and other essential commerce functionality.",
-      tag: "Mobile App Development",
+        "An ongoing web and mobile platform helping Indian businesses showcase their offerings and connect with potential buyers.",
+      tag: "Web & Mobile App",
     },
   ],
 };

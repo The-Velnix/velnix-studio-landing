@@ -29,122 +29,30 @@ export function ProjectMockup({
       >
         {/* Top Bar */}
         <div
-          className={`flex h-9 items-center justify-between border-b px-4 font-mono text-[12px] ${
+          className={`flex h-9 items-center justify-between gap-4 border-b px-4 font-mono text-[12px] ${
             isDarkFrame
               ? "border-[#F3F0E8]/[0.08] bg-[#11211C] text-[#B4B8A3]"
               : "border-[#242522]/[0.08] bg-[#F3F0E8] text-[#52544E]"
           }`}
         >
-          <span>Specimen &middot; {project.name}</span>
-          <span>{project.id}.velnix.studio</span>
+          <span className="truncate">{project.name}</span>
+          <span
+            className={`shrink-0 rounded-[4px] px-2 py-0.5 text-[11px] font-medium ${
+              project.status === "Ongoing"
+                ? "bg-[#C66B45]/[0.15] text-[#C66B45]"
+                : "bg-[#172B25]/[0.1] text-[#172B25]"
+            }`}
+          >
+            {project.status}
+          </span>
         </div>
 
         {/* Inner Surface */}
         <div className={compact ? "p-4" : "p-5"}>
-          {project.mockupType === "codedog" && <CodedogMockup compact={compact} />}
-          {project.mockupType === "veddb" && <VeddbMockup compact={compact} />}
-          {project.mockupType === "biznest" && <BiznestMockup compact={compact} />}
-          {project.mockupType === "inboxfm" && <InboxfmMockup compact={compact} />}
-          {project.mockupType === "doxify" && <DoxifyMockup compact={compact} />}
-          {project.mockupType === "fakepe" && <FakepeMockup compact={compact} />}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function CodedogMockup({ compact }: { compact: boolean }) {
-  return (
-    <div className="flex flex-col gap-3 font-mono text-[12px] text-[#242522]">
-      <div className="rounded-[6px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-4">
-        <div className="flex items-center justify-between border-b border-[#242522]/[0.08] pb-2 text-[#52544E]">
-          <span>pull_request_review.diff</span>
-          <span className="font-medium text-[#16A34A]">Security pass</span>
-        </div>
-        <div className="mt-3 space-y-1.5 text-[11px] tabular-nums">
-          <div className="text-[#74766E]">{"@@ -42,8 +42,8 @@ function handleInput(req)"}</div>
-          <div className="rounded-[4px] border-l-2 border-[#DC2626] bg-[#DC2626]/[0.08] px-2.5 py-1.5 text-[#242522]">
-            {"- const q = `SELECT * FROM users WHERE id = ${req.body.id}`;"}
-          </div>
-          <div className="rounded-[4px] border-l-2 border-[#16A34A] bg-[#16A34A]/[0.08] px-2.5 py-1.5 text-[#172B25]">
-            {"+ const q = `SELECT * FROM users WHERE id = $1`;"}
-          </div>
-        </div>
-      </div>
-
-      {!compact && (
-        <div className="rounded-[6px] border border-[#242522]/[0.08] bg-[#172B25] p-4 text-[#F3F0E8]">
-          <p className="font-mono text-[12px] text-[#C66B45]">CodeDog PR review comment</p>
-          <p className="mt-1.5 font-sans text-xs leading-6 text-[#B4B8A3]">
-            Identified unparameterized SQL interpolation in request handler. Refactored query to
-            bound parameter syntax to prevent injection without breaking caller contracts.
-          </p>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function VeddbMockup({ compact }: { compact: boolean }) {
-  return (
-    <div className="flex flex-col gap-3 font-mono text-[12px]">
-      <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-[6px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-3">
-          <span className="block text-[11px] text-[#74766E]">Cache visibility</span>
-          <span className="mt-1 block font-display text-lg font-medium text-[#172B25]">
-            Live stream
-          </span>
-        </div>
-        <div className="rounded-[6px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-3">
-          <span className="block text-[11px] text-[#74766E]">Transport</span>
-          <span className="mt-1 block font-display text-lg font-medium text-[#C66B45]">
-            gRPC + WS
-          </span>
-        </div>
-      </div>
-
-      <div className="space-y-1.5 rounded-[6px] border border-[#242522]/[0.12] bg-[#242522] p-4 text-[11px] tabular-nums text-[#F3F0E8]">
-        <div className="text-[#B4B8A3]/75">$ veddb-cli --monitor</div>
-        <div className="text-[#B4B8A3]">[info] Connected to ws://localhost:4040/stats</div>
-        <div className="text-[#F3F0E8]">[cmd] SET session:usr_98 &rarr; OK</div>
-        <div className="text-[#4CC38A]">[cache] GET session:usr_98 &rarr; HIT</div>
-        {!compact && (
-          <div className="text-[#B4B8A3]">[ebpf] Heap snapshot &rarr; balanced distribution</div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function BiznestMockup({ compact }: { compact: boolean }) {
-  return (
-    <div className="flex justify-center">
-      <div className="w-full max-w-[310px] rounded-[8px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-4 font-sans text-xs">
-        <div className="flex items-center justify-between border-b border-[#242522]/[0.08] pb-2.5">
-          <span className="font-display font-medium text-[#242522]">BizNest workspace</span>
-          <span className="flex items-center gap-1.5 font-mono text-[11px] text-[#172B25]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" />
-            Synced
-          </span>
-        </div>
-
-        <div className="mt-3 space-y-2.5">
-          <div className="rounded-[6px] border border-[#242522]/[0.08] bg-[#F3F0E8] p-3">
-            <span className="font-mono text-[11px] text-[#74766E]">Invoice reconciled</span>
-            <div className="mt-1 flex items-center justify-between tabular-nums">
-              <span className="font-medium text-[#242522]">#INV-8890</span>
-              <span className="font-mono font-medium text-[#172B25]">&#8377;18,500</span>
-            </div>
-          </div>
-
-          {!compact && (
-            <div className="rounded-[6px] border border-[#242522]/[0.08] bg-[#172B25] p-3 text-[#F3F0E8]">
-              <span className="font-mono text-[11px] text-[#C66B45]">Client schedule</span>
-              <p className="mt-1 font-medium text-[#F3F0E8]">Team &amp; client booking</p>
-              <p className="mt-0.5 text-[11px] text-[#B4B8A3]">
-                Automated reminder scheduled via Firebase
-              </p>
-            </div>
+          {project.mockupType === "restaurant-ai" && <RestaurantPlatformMockup compact={compact} />}
+          {project.mockupType === "temple-creatives" && <TempleCreativesMockup compact={compact} />}
+          {project.mockupType === "business-discovery" && (
+            <BusinessDiscoveryMockup compact={compact} />
           )}
         </div>
       </div>
@@ -152,145 +60,164 @@ function BiznestMockup({ compact }: { compact: boolean }) {
   );
 }
 
-function InboxfmMockup({ compact }: { compact: boolean }) {
-  return (
-    <div className="flex flex-col gap-2.5 font-sans text-xs">
-      <div className="flex items-center justify-between border-b border-[#242522]/[0.08] bg-[#FAF8F3] px-3.5 py-2.5 text-[11px] text-[#52544E]">
-        <span className="font-medium text-[#242522]">InboxFM priority layer</span>
-        <span className="rounded-[4px] border border-[#242522]/[0.08] bg-[#EAE5D9] px-2 py-0.5 font-mono text-[11px] text-[#172B25]">
-          Local embeddings
-        </span>
-      </div>
-
-      <div className="rounded-[6px] border border-[#242522]/[0.08] border-l-4 border-l-[#C66B45] bg-[#FAF8F3] p-3.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="font-medium text-[#242522]">Product design sync</span>
-          <span className="font-mono text-[11px] font-medium text-[#C66B45]">Action needed</span>
-        </div>
-        <p className="mt-1 text-[12px] text-[#52544E]">
-          Approve final navigation tokens and case study layout specs.
-        </p>
-      </div>
-
-      {!compact && (
-        <div className="rounded-[6px] border border-[#242522]/[0.08] bg-[#F3F0E8] p-3.5">
-          <span className="font-mono text-[11px] text-[#172B25]">AI thread summary</span>
-          <p className="mt-1 text-[12px] leading-relaxed text-[#52544E]">
-            Local Transformers.js classifier prioritized this thread based on direct action items
-            and unresolved review questions.
-          </p>
-        </div>
-      )}
-    </div>
+function RestaurantPlatformMockup({ compact }: { compact: boolean }) {
+  const [kitchenStage, setKitchenStage] = useState<"Preparing" | "Ready" | "Completed">(
+    "Preparing",
   );
-}
 
-function DoxifyMockup({ compact }: { compact: boolean }) {
   return (
-    <div className="flex flex-col gap-3 font-mono text-[12px]">
-      <div className="space-y-2 rounded-[6px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-3.5">
-        <div className="flex items-center justify-between text-[11px] text-[#52544E]">
-          <span>Wiki freshness monitor</span>
-          <span className="font-medium text-[#C66B45]">Stale doc flagged</span>
+    <div className="flex flex-col gap-3 font-sans text-xs text-[#242522]">
+      <div className="rounded-[6px] border border-[#242522]/[0.08] bg-[#F3F0E8] p-3.5">
+        <div className="flex items-center justify-between border-b border-[#242522]/[0.08] pb-2 font-mono text-[11px]">
+          <span className="text-[#172B25]">AI Voice Intake &middot; ElevenLabs + MCP</span>
+          <span className="rounded-[4px] bg-[#16A34A]/[0.12] px-2 py-0.5 text-[#172B25]">
+            Cart synced
+          </span>
         </div>
-        <div className="space-y-1 text-[11px]">
-          <div className="text-[#52544E]">Diffing repo commits against /docs...</div>
-          <div className="text-[#242522]">Outdated: database_setup.md vs compose.yml</div>
-        </div>
-      </div>
-
-      {!compact && (
-        <div className="rounded-[6px] border border-[#242522]/[0.08] bg-[#172B25] p-4 font-sans text-[#F3F0E8]">
-          <div className="flex items-center gap-2">
-            <span className="flex h-5 w-5 items-center justify-center rounded-[4px] bg-[#C66B45] font-mono text-[10px] font-medium text-[#FAF8F3]">
-              DX
-            </span>
-            <span className="text-xs font-medium text-[#F3F0E8]">Slack QA bot response</span>
+        <div className="mt-2.5 space-y-1.5 text-[12px]">
+          <div className="flex items-center justify-between text-[#242522]">
+            <span className="font-medium">2x Masala Dosa &middot; Extra chutney</span>
+            <span className="font-mono text-[11px] text-[#74766E]">Modified</span>
           </div>
-          <p className="mt-2 font-sans text-[12px] leading-relaxed text-[#B4B8A3]">
-            Cited from{" "}
-            <code className="rounded-[4px] bg-[#11211C] px-1 text-[#C66B45]">compose.yml</code>:
-            Postgres maps to port <span className="tabular-nums">5439</span> on main branch;{" "}
-            <code className="text-[#F3F0E8]">database_setup.md</code> needs update.
-          </p>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function FakepeMockup({ compact }: { compact: boolean }) {
-  const [statusMode, setStatusMode] = useState<"200" | "402" | "504">("402");
-
-  const statusMeta = {
-    "200": {
-      label: "200 OK",
-      code: "approved",
-      msg: "Payment authorized cleanly via test gateway",
-      colorClass: "text-[#4CC38A]",
-    },
-    "402": {
-      label: "402 Declined",
-      code: "card_declined",
-      msg: "Simulated insufficient funds decline (Retry 1/3)",
-      colorClass: "text-[#C66B45]",
-    },
-    "504": {
-      label: "504 Timeout",
-      code: "gateway_timeout",
-      msg: "Simulated upstream bank latency timeout",
-      colorClass: "text-[#F3F0E8]",
-    },
-  }[statusMode];
-
-  return (
-    <div className="flex flex-col gap-3 font-mono text-[12px]">
-      <div className="rounded-[6px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-3.5">
-        <p className="text-[11px] text-[#74766E]">Simulate HTTP header state</p>
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          {(["200", "402", "504"] as const).map((code) => {
-            const active = statusMode === code;
-            return (
-              <button
-                key={code}
-                type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setStatusMode(code);
-                }}
-                className={`cursor-pointer rounded-[6px] border px-2.5 py-1 text-[11px] font-medium tabular-nums transition-colors duration-150 ${
-                  active
-                    ? "border-[#172B25] bg-[#172B25] text-[#F3F0E8]"
-                    : "border-[#242522]/[0.12] bg-[#F3F0E8] text-[#52544E] hover:border-[#C66B45] hover:text-[#242522]"
-                }`}
-              >
-                {code === "200"
-                  ? "200 OK"
-                  : code === "402"
-                    ? "402 Payment declined"
-                    : "504 Timeout"}
-              </button>
-            );
-          })}
+          <div className="flex items-center justify-between text-[#52544E]">
+            <span>Kitchen note: Pack sambar separately</span>
+            <span className="font-mono text-[11px] text-[#C66B45]">Pickup</span>
+          </div>
         </div>
       </div>
 
-      <div className="space-y-1.5 rounded-[6px] border border-[#242522]/[0.12] bg-[#242522] p-3.5 text-[11px] tabular-nums">
-        <div className="flex items-center justify-between text-[#B4B8A3]/75">
-          <span>Incoming webhook trace</span>
-          <span className="text-[#C66B45]">Header mode</span>
+      <div className="rounded-[6px] border border-[#242522]/[0.08] bg-[#172B25] p-3.5 text-[#F3F0E8]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="font-mono text-[11px] text-[#C66B45]">Kitchen workflow stage</span>
+          <div className="flex gap-1.5">
+            {(["Preparing", "Ready", "Completed"] as const).map((stage) => {
+              const active = kitchenStage === stage;
+              return (
+                <button
+                  key={stage}
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setKitchenStage(stage);
+                  }}
+                  className={`cursor-pointer rounded-[4px] border px-2 py-0.5 font-mono text-[11px] transition-colors duration-150 ${
+                    active
+                      ? "border-[#C66B45] bg-[#C66B45] text-[#FAF8F3]"
+                      : "border-[#F3F0E8]/[0.14] bg-[#11211C] text-[#B4B8A3] hover:text-[#F3F0E8]"
+                  }`}
+                >
+                  {stage}
+                </button>
+              );
+            })}
+          </div>
         </div>
-        <div className={statusMeta.colorClass}>
-          [POST] /v1/charge_webhook &rarr; {statusMeta.label}
-        </div>
+
         {!compact && (
-          <div className="text-[#B4B8A3]">
-            &#123; &quot;status&quot;: &quot;{statusMeta.code}&quot;, &quot;note&quot;: &quot;
-            {statusMeta.msg}&quot; &#125;
+          <div className="mt-3 grid grid-cols-3 gap-2 border-t border-[#F3F0E8]/[0.08] pt-3 font-mono text-[11px] text-[#B4B8A3]">
+            <div>
+              <span className="block text-[#B4B8A3]/70">Live view</span>
+              <span className="mt-0.5 block text-[#F3F0E8]">Socket.IO</span>
+            </div>
+            <div>
+              <span className="block text-[#B4B8A3]/70">Loyalty</span>
+              <span className="mt-0.5 block text-[#F3F0E8]">Points ledger</span>
+            </div>
+            <div>
+              <span className="block text-[#B4B8A3]/70">Reporting</span>
+              <span className="mt-0.5 block text-[#F3F0E8]">Daily CSV</span>
+            </div>
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+function TempleCreativesMockup({ compact }: { compact: boolean }) {
+  return (
+    <div className="grid gap-3 sm:grid-cols-2">
+      <div className="flex flex-col justify-between rounded-[6px] border border-[#242522]/[0.08] bg-[#172B25] p-4 text-[#F3F0E8]">
+        <div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#C66B45]">
+            Instagram Post &middot; 4:5
+          </span>
+          <p className="mt-2 font-display text-lg font-medium leading-snug text-[#F3F0E8]">
+            Temple Celebration Announcement
+          </p>
+          <p className="mt-1.5 text-[11px] leading-relaxed text-[#B4B8A3]">
+            Festive visual framing designed around the temple&apos;s spiritual identity.
+          </p>
+        </div>
+        <div className="mt-4 flex items-center justify-between border-t border-[#F3F0E8]/[0.1] pt-2.5 font-mono text-[10px] text-[#B4B8A3]">
+          <span>Aarti &amp; Darshan</span>
+          <span className="text-[#C66B45]">Feed Ready</span>
+        </div>
+      </div>
+
+      <div className="flex flex-col justify-between rounded-[6px] border border-[#242522]/[0.08] bg-[#F3F0E8] p-4 text-[#242522]">
+        <div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#172B25]">
+            Digital Invitation
+          </span>
+          <p className="mt-2 font-display text-lg font-medium leading-snug text-[#242522]">
+            Special Occasion Invite
+          </p>
+          {!compact && (
+            <div className="mt-2.5 space-y-1 font-mono text-[11px] text-[#52544E]">
+              <p>Date: Occasion schedule</p>
+              <p>Timings: Morning &amp; evening</p>
+              <p>Venue: Temple premises</p>
+            </div>
+          )}
+        </div>
+        <div className="mt-4 flex items-center justify-between border-t border-[#242522]/[0.08] pt-2.5 font-mono text-[10px] text-[#74766E]">
+          <span>Shareable card</span>
+          <span className="text-[#172B25]">Family &amp; community</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BusinessDiscoveryMockup({ compact }: { compact: boolean }) {
+  return (
+    <div className="flex flex-col gap-3 font-sans text-xs text-[#242522]">
+      <div className="rounded-[6px] border border-[#242522]/[0.08] bg-[#F3F0E8] p-3.5">
+        <div className="flex items-center justify-between border-b border-[#242522]/[0.08] pb-2">
+          <span className="font-display text-sm font-medium text-[#242522]">
+            Supplier Profile &amp; Catalogue
+          </span>
+          <span className="rounded-[4px] bg-[#172B25] px-2 py-0.5 font-mono text-[10px] text-[#F3F0E8]">
+            Web + Expo
+          </span>
+        </div>
+        <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
+          <div className="rounded-[4px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-2.5">
+            <span className="font-mono text-[10px] text-[#74766E]">Product &amp; Service</span>
+            <p className="mt-0.5 font-medium text-[#242522]">Verified catalog listings</p>
+          </div>
+          <div className="rounded-[4px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-2.5">
+            <span className="font-mono text-[10px] text-[#74766E]">Updates</span>
+            <p className="mt-0.5 font-medium text-[#242522]">Follow pages &amp; posts</p>
+          </div>
+        </div>
+      </div>
+
+      {!compact && (
+        <div className="flex items-center justify-between rounded-[6px] border border-[#242522]/[0.08] bg-[#172B25] px-4 py-3 text-[#F3F0E8]">
+          <div>
+            <p className="font-mono text-[11px] text-[#C66B45]">Buyer–seller messaging</p>
+            <p className="mt-0.5 text-[12px] text-[#B4B8A3]">
+              Direct enquiries &amp; real-time conversations backed by Fastify + PostgreSQL
+            </p>
+          </div>
+          <span className="ml-3 shrink-0 rounded-[4px] border border-[#F3F0E8]/[0.14] bg-[#11211C] px-2.5 py-1 font-mono text-[10px] text-[#F3F0E8]">
+            Shared API
+          </span>
+        </div>
+      )}
     </div>
   );
 }
