@@ -237,43 +237,6 @@ function AboutPage() {
               </div>
             ))}
           </div>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {CLIENT_TRACK_RECORD.projects.map((proj) => (
-              <article
-                key={proj.id}
-                className="flex flex-col justify-between rounded-[14px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-6"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#242522]/[0.08] pb-3.5 font-mono text-[12px]">
-                    <span className="text-[#74766E]">{proj.location}</span>
-                    <span
-                      className={`rounded-[4px] px-2 py-0.5 text-[11px] font-medium ${
-                        proj.status === "Completed"
-                          ? "bg-[#172B25] text-[#F3F0E8]"
-                          : "bg-[#C66B45] text-[#FAF8F3]"
-                      }`}
-                    >
-                      {proj.status}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-5 font-display text-xl font-medium text-[#242522]">
-                    {proj.name}
-                  </h3>
-
-                  <p className="mt-2.5 text-sm leading-6 text-[#52544E]">{proj.description}</p>
-                </div>
-
-                <div className="mt-6 flex items-center justify-between border-t border-[#242522]/[0.08] pt-4 font-mono text-[12px]">
-                  <span className="tabular-nums text-[#74766E]">Project {proj.id}</span>
-                  <span className="rounded-[4px] bg-[#EAE5D9] px-2.5 py-0.5 text-[11px] text-[#172B25]">
-                    {proj.tag}
-                  </span>
-                </div>
-              </article>
-            ))}
-          </div>
         </Container>
       </section>
 
