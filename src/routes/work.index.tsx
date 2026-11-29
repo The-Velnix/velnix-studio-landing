@@ -41,14 +41,16 @@ function WorkPage() {
       <SiteHeader />
 
       {/* Hero */}
-      <section className="border-b border-[#242522]/[0.08] bg-[#F3F0E8] pt-32 pb-16 md:pt-36 md:pb-24">
+      <section className="border-b border-[#F3F0E8]/[0.08] bg-[#172B25] pt-32 pb-16 text-[#F3F0E8] md:pt-36 md:pb-24">
         <Container>
           <div className="max-w-4xl">
-            <Eyebrow index="Portfolio">Selected work</Eyebrow>
-            <h1 className="mt-4 font-display text-[clamp(2.5rem,5.8vw,4.75rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#242522]">
+            <Eyebrow index="Portfolio" tone="dark">
+              Selected work
+            </Eyebrow>
+            <h1 className="mt-4 font-display text-[clamp(2.5rem,5.8vw,4.75rem)] font-medium leading-[1.03] tracking-[-0.03em] text-[#F3F0E8]">
               Connected software, AI integrations, and digital creatives
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-[#52544E] sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-7 text-[#B4B8A3] sm:text-lg">
               Projects delivered and currently in development at The Velnix—spanning AI voice
               ordering operations, social media event design, and web and mobile platforms.
             </p>

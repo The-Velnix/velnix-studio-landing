@@ -37,14 +37,16 @@ function AboutPage() {
       <SiteHeader />
 
       {/* 1. Hero */}
-      <section className="border-b border-[#242522]/[0.08] bg-[#F3F0E8] pt-32 pb-16 md:pt-36 md:pb-24">
+      <section className="border-b border-[#F3F0E8]/[0.08] bg-[#172B25] pt-32 pb-16 text-[#F3F0E8] md:pt-36 md:pb-24">
         <Container>
           <div className="max-w-4xl">
-            <Eyebrow index="About">Company narrative</Eyebrow>
-            <h1 className="mt-4 font-display text-[clamp(2.4rem,5.5vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#242522]">
+            <Eyebrow index="About" tone="dark">
+              Company narrative
+            </Eyebrow>
+            <h1 className="mt-4 font-display text-[clamp(2.4rem,5.5vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#F3F0E8]">
               {COMPANY_INFO.legacyMissionTagline}
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-[#52544E] sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-7 text-[#B4B8A3] sm:text-lg">
               {COMPANY_INFO.legalName} is a technology company focused on creating modern, scalable,
               and dependable digital products that help ambitious businesses solve real operational
               challenges.

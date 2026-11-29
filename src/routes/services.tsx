@@ -25,14 +25,16 @@ function ServicesPage() {
       <SiteHeader />
 
       {/* Hero */}
-      <section className="border-b border-[#242522]/[0.08] bg-[#F3F0E8] pt-32 pb-16 md:pt-36 md:pb-24">
+      <section className="border-b border-[#F3F0E8]/[0.08] bg-[#172B25] pt-32 pb-16 text-[#F3F0E8] md:pt-36 md:pb-24">
         <Container>
           <div className="max-w-4xl">
-            <Eyebrow index="Services">Capabilities &amp; engagements</Eyebrow>
-            <h1 className="mt-4 font-display text-[clamp(2.4rem,5.5vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#242522]">
+            <Eyebrow index="Services" tone="dark">
+              Capabilities &amp; engagements
+            </Eyebrow>
+            <h1 className="mt-4 font-display text-[clamp(2.4rem,5.5vw,4.5rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#F3F0E8]">
               Product strategy, design, and engineering under one accountable studio
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-[#52544E] sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-7 text-[#B4B8A3] sm:text-lg">
               From initial product direction to production-grade software, AI pipelines, and cloud
               systems, every engagement is built to solve real operational problems without handoff
               gaps.
@@ -44,7 +46,7 @@ function ServicesPage() {
                 <a
                   key={cap.id}
                   href={`#${cap.slug}`}
-                  className="rounded-[6px] border border-[#242522]/[0.12] bg-[#FAF8F3] px-3 py-1.5 font-mono text-[12px] tabular-nums text-[#242522] transition-colors duration-150 hover:border-[#C66B45] hover:bg-[#172B25] hover:text-[#F3F0E8]"
+                  className="rounded-[6px] border border-[#F3F0E8]/[0.14] bg-[#11211C] px-3 py-1.5 font-mono text-[12px] tabular-nums text-[#F3F0E8] transition-colors duration-150 hover:border-[#C66B45] hover:bg-[#C66B45] hover:text-[#FAF8F3]"
                 >
                   {cap.id} &middot; {cap.shortTitle}
                 </a>
@@ -150,11 +152,10 @@ function ServicesPage() {
       </section>
 
       {/* Engagement Models */}
-      <section className="border-b border-[#242522]/[0.08] bg-[#172B25] py-20 text-[#F3F0E8] md:py-24">
+      <section className="border-b border-[#242522]/[0.08] bg-[#EAE5D9] py-20 text-[#242522] md:py-24">
         <Container>
           <SectionIntro
             index="02"
-            tone="dark"
             eyebrow="Ways to work together"
             titleText="Four focused engagement structures"
             body="Choose the structure aligned with your product stage. We confirm exact scope, milestones, and deliverables after discovery."
@@ -164,22 +165,24 @@ function ServicesPage() {
             {ENGAGEMENT_MODELS.map((model) => (
               <article
                 key={model.n}
-                className="flex flex-col justify-between rounded-[14px] border border-[#F3F0E8]/[0.1] bg-[#11211C] p-7"
+                className="flex flex-col justify-between rounded-[14px] border border-[#242522]/[0.08] bg-[#FAF8F3] p-7 transition-colors duration-150 hover:border-[#C66B45]"
               >
                 <div>
-                  <div className="flex items-center justify-between border-b border-[#F3F0E8]/[0.08] pb-4 font-mono text-[12px] tabular-nums">
+                  <div className="flex items-center justify-between border-b border-[#242522]/[0.08] pb-4 font-mono text-[12px] tabular-nums">
                     <span className="font-medium text-[#C66B45]">{model.n}</span>
-                    <span className="text-[#B4B8A3]">{model.time}</span>
+                    <span className="rounded-[6px] border border-[#242522]/[0.08] bg-[#F3F0E8] px-2.5 py-1 text-[#52544E]">
+                      {model.time}
+                    </span>
                   </div>
-                  <h3 className="mt-5 font-display text-2xl font-medium text-[#F3F0E8]">
+                  <h3 className="mt-5 font-display text-2xl font-medium tracking-[-0.02em] text-[#242522]">
                     {model.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-7 text-[#B4B8A3]">{model.text}</p>
+                  <p className="mt-3 text-sm leading-7 text-[#52544E]">{model.text}</p>
                 </div>
 
-                <div className="mt-7 grid gap-2.5 border-t border-[#F3F0E8]/[0.08] pt-6 sm:grid-cols-2">
+                <div className="mt-7 grid gap-2.5 border-t border-[#242522]/[0.08] pt-6 sm:grid-cols-2">
                   {model.includes.map((inc) => (
-                    <div key={inc} className="flex items-center gap-2 text-xs text-[#F3F0E8]/90">
+                    <div key={inc} className="flex items-center gap-2 text-xs text-[#242522]">
                       <Check strokeWidth={1.5} className="h-3.5 w-3.5 shrink-0 text-[#C66B45]" />
                       <span>{inc}</span>
                     </div>
