@@ -314,32 +314,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="border-t border-[#F3F0E8]/[0.08] bg-[#172B25] text-[#F3F0E8]">
-      <Container className="py-16 md:py-20">
-        {/* Top Masthead Row */}
-        <div className="grid gap-8 border-b border-[#F3F0E8]/[0.08] pb-12 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
-          <div>
-            <p className="font-mono text-[12px] text-[#B4B8A3]">
-              Velnix &middot; Product design &amp; software engineering
-            </p>
-            <p className="mt-3 font-display text-[clamp(2.2rem,4.4vw,3.5rem)] font-medium leading-[1.04] tracking-[-0.03em] text-[#F3F0E8]">
-              Engineering what&apos;s next
-            </p>
-          </div>
-          <div className="flex flex-col items-start gap-4 lg:items-end">
-            <p className="max-w-sm text-sm leading-6 text-[#B4B8A3] lg:text-right">
-              Built in Anand, partnering with ambitious product teams worldwide. Direct engineering
-              leadership from brief to production.
-            </p>
-            <Link
-              to="/contact"
-              className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-[#C66B45] px-5 text-sm font-medium text-[#FAF8F3] transition-colors duration-150 hover:bg-[#B05A36]"
-            >
-              <span>Start a project</span>
-              <ArrowUpRight strokeWidth={1.5} className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-
+      <Container className="pb-12 md:pb-16">
         {/* Hairline Grid Cells */}
         <div className="grid border-b border-[#F3F0E8]/[0.08] md:grid-cols-2 lg:grid-cols-[1.25fr_0.75fr_1fr_1.15fr]">
           <div className="border-b border-[#F3F0E8]/[0.08] py-10 md:border-r md:pr-8 lg:border-b-0">
@@ -426,8 +401,8 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom Legal Colophon */}
-        <div className="flex flex-col gap-4 pt-8 text-xs text-[#B4B8A3] sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[12px]">
+        <div className="flex justify-center pt-8 text-xs text-[#B4B8A3]">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center font-mono text-[12px]">
             <span>
               &copy; {new Date().getFullYear()} {COMPANY_INFO.legalName}
             </span>
@@ -438,9 +413,6 @@ export function SiteFooter() {
               Terms
             </Link>
           </div>
-          <p className="font-mono text-[12px] text-[#B4B8A3]/80">
-            Craft direction: unslop by @heydamir (CC BY 4.0)
-          </p>
         </div>
       </Container>
     </footer>
